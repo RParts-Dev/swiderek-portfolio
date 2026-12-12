@@ -12,3 +12,27 @@ dict(slug="katalog-projektow",date="2026-12-12",title="Otwarcie dziennika projek
 dict(slug="porzadkowanie-automatyzacji",date="2026-12-06",title="R-Parts Develop: porządkowanie kodu i wersji",category="Oprogramowanie",project="r-parts-develop",summary="Migracja własnych skryptów do repozytorium i uporządkowanie dokumentacji.",body=["Rozpoczęte porządkowanie skryptów automatyzujących pracę i wprowadzenie kontroli wersji w Git. Dokumentacja ma ułatwiać zrozumienie zależności między poszczególnymi narzędziami.","Kolejne wyzwanie to rozbudowa integracji i odporności na błędy bez zakłócania działających procesów. Publiczny opis pozostaje na poziomie architektury i doświadczeń."]),
 dict(slug="olejarka-attiny85",date="2026-12-05",title="Olejarka: w stronę mniejszego sterownika",category="Elektronika",project="olejarka",summary="ATtiny85 jako punkt wyjścia do nowej generacji olejarki.",body=["Dotychczasowy układ oparty na NE555 stał się punktem wyjścia do kolejnej konstrukcji. Nowy sterownik ma zająć mniej miejsca i dawać swobodę w kształtowaniu logiki czasowej.","Na tym etapie wybierane są elementy sterowania, regulacji i obudowy. Finalne wartości oraz rozwiązania zostaną opublikowane dopiero po sprawdzeniu prototypu."])
 ]
+
+# Publiczny opis architektury. Nie zawiera konfiguracji ani kodu wdrożeniowego.
+RPARTS = {
+    "modules": [
+        ("Sprzedaż i zamówienia", "Działa", "Subiekt GT, Sello NX", "Porządkowanie informacji handlowych i przekazywanie danych potrzebnych do realizacji zamówień. Wykorzystanie pól własnych do prezentowania lokalizacji produktów podczas pakowania."),
+        ("Synchronizacja stanów", "Działa", "SQL, PowerShell", "Automatyzacja cyklicznych aktualizacji stanów i kontrola spójności danych pomiędzy wykorzystywanymi systemami."),
+        ("Panel produkcji", "Działa", "Google Apps Script", "Własny panel pomagający organizować przygotowanie elementów i proces cięcia laserowego. Dane techniczne są powiązane z potrzebami wynikającymi z zamówień."),
+        ("Automatyzacja przeglądarki", "Działa / rozwój", "JavaScript, Tampermonkey", "Uzupełnienie brakujących funkcji systemów za pomocą skryptów wspierających obsługę sprzedaży i logistyki."),
+        ("Nadzór i kopie zapasowe", "W rozwoju", "PowerShell, Git", "Porządkowanie harmonogramów zadań, rejestrowanie wykonania operacji i rozwój procedur odzyskiwania danych."),
+        ("Integracje dostawców", "Analiza i testy", "API, integracje", "Rozpoznanie możliwości bezpośredniego pobierania danych produktowych, dostępności i cen od dostawców. Integracje nie są jeszcze prezentowane jako gotowe wdrożenia."),
+    ],
+    "timeline": [
+        ("Początek", "Narzędzia odpowiadające na realne potrzeby", "Pierwsze skrypty i automatyzacje powstały jako uzupełnienie programów wykorzystywanych w bieżącej działalności."),
+        ("2026", "Własny panel i automatyzacja procesów", "Połączenie doświadczenia z produkcją laserową, sprzedażą, stanami magazynowymi i pakowaniem."),
+        ("06.12.2026", "Porządkowanie architektury i wersjonowanie", "Rozpoczęcie migracji własnych skryptów do repozytorium Git oraz dokumentowania struktury rozwiązania."),
+        ("07.12.2026", "Nowe kierunki integracji", "Rozpoznanie możliwości współpracy z hurtowniami i rozbudowy własnego integratora, także z myślą o części samochodowej."),
+        ("Kolejny etap", "Rozwój bez zakłócania działających procesów", "Dalsze rozdzielanie modułów, rozwijanie mechanizmów nadzoru i stopniowe wdrażanie zweryfikowanych integracji.")
+    ]
+}
+PROJECTS[0]["sections"] = [
+    ("Dlaczego powstał R-Parts Develop?", "W sprzedaży i produkcji część operacji wymagała ręcznej obsługi, a gotowe aplikacje nie zawsze oferowały potrzebne funkcje. Zamiast wymieniać całe zaplecze, rozwijam własne narzędzia uzupełniające istniejące systemy. Celem jest mniej ręcznej pracy i większa spójność danych."),
+    ("Założenia techniczne", "Projekt jest rozwijany modułowo: istniejące systemy pozostają podstawą pracy, a własne skrypty, integracje i panele rozwiązują konkretne problemy. Kontrola wersji, nadzór i kopie zapasowe pomagają rozwijać narzędzia w sposób uporządkowany."),
+]
+ENTRIES.insert(0, dict(slug="r-parts-architektura",date="2026-12-12",title="R-Parts Develop: od skryptów do ekosystemu",category="Oprogramowanie",project="r-parts-develop",summary="Publiczny przegląd modułów, przepływu danych i kierunków integracji.",body=["R-Parts Develop wyrasta z praktycznych potrzeb prowadzenia sprzedaży części i organizacji produkcji. Zamiast budować wszystko od zera, rozwijane są narzędzia współpracujące z istniejącymi aplikacjami.", "W aktualnym opisie rozdzielam automatyzację sprzedaży, synchronizację stanów, panel produkcji, narzędzia przeglądarkowe oraz nadzór. Rozpoznanie integracji dostawców jest osobnym obszarem rozwoju, nie gotową deklaracją funkcjonalności.", "Dokumentacja publiczna opisuje cele, technologie i zależności na poziomie koncepcyjnym. Kod produkcyjny, konfiguracja połączeń, dane klientów oraz dostępy nie są publikowane."]))
