@@ -3,7 +3,7 @@ from html import escape as e
 from datetime import date
 import shutil
 from hashlib import sha256
-from content import PROJECTS, ENTRIES, RPARTS
+from content import PROJECTS, ENTRIES, RPARTS, INTEGRATOR_CARD
 ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'; ASSETS=DIST/'assets'; ASSETS.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(ROOT/'src/style.css',ASSETS/'style.css')
@@ -18,7 +18,7 @@ def svg(kind):
     def circle(x,y,r,fill='none',stroke='#6fe4c7'):
         return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
     body=''
-    labels={'software':'SYSTEM / INTEGRACJA','oiler':'STEROWANIE / SMAROWANIE','electronics':'MODUŁ / ELEKTRONIKA','laser':'GEOMETRIA / PRODUKCJA','print':'MODEL / PROTOTYP','mechanics':'ZESPÓŁ / MECHANIKA','plc':'LOGIKA / STEROWANIE','hero':'ENGINEERING / DEVELOPMENT'}
+    labels={'software':'SYSTEM / INTEGRACJA','oiler':'STEROWANIE / SMAROWANIE','electronics':'MODUŁ / ELEKTRONIKA','laser':'GEOMETRIA / PRODUKCJA','print':'MODEL / PROTOTYP','mechanics':'ZESPÓŁ / MECHANIKA','plc':'LOGIKA / STEROWANIE','hero':'ENGINEERING / DEVELOPMENT','integrator':'DOSTAWCY / INTEGRACJA'}
     if kind in ('software','hero'):
         body+=rect(58,57,524,272,'#0e1821','#365968')
         body+=rect(58,57,524,34,'#203440','#365968')
@@ -28,6 +28,13 @@ def svg(kind):
             body+=rect(x,y,136,58)+txt(x+10,y+23,t,12,'#6fe4c7')+txt(x+10,y+42,sub,11)
         for a in [(216,148,252,195),(216,271,252,195),(388,195,425,148),(388,195,425,271)]:body+=line(*a)
         body+=txt(70,351,'SCHEMAT KONCEPCYJNY',11,'#6c909c')
+    elif kind=='integrator':
+        for x,title,subtitle in [(45, 'KATALOG B2B', 'XLSX'), (255, 'WALIDACJA', 'SHA-256'), (465, 'BAZA SQL', 'Ceny i stany')]:
+            body+=rect(x,134,130,86)+txt(x+12,159,title,13,'#6fe4c7')+txt(x+12,189,subtitle,12)
+        for x in (175,385):
+            body+=line(x,177,x+80,177)+line(x+72,171,x+80,177)+line(x+72,183,x+80,177)
+        body+=rect(186,255,268,54,'#183a38','#6fe4c7')+txt(218,278,'13 797 POZYCJI',15,'#6fe4c7')+txt(218,295,'IMPORT TRANSAKCYJNY',11)
+        body+=line(320,220,320,255,'#7daeff')+txt(45,350,'SCHEMAT KONCEPCYJNY',11,'#6c909c')
     elif kind in ('oiler','electronics'):
         body+=rect(112,68,414,230,'#16332f','#4e9b8b',12)
         for x in [135,504]:
@@ -66,7 +73,7 @@ def svg(kind):
             body+=line(100,y,206,y)+line(435,y,540,y)+rect(206,y-22,229,44)+txt(235,y+5,t,15,'#6fe4c7')
         body+=txt(220,335,'PLC / SCHEMAT POGLĄDOWY',11,'#6c909c')
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380"><defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#263b48" opacity=".5"/></pattern><radialGradient id="b"><stop stop-color="#203b45"/><stop offset="1" stop-color="#0b141c"/></radialGradient></defs><rect width="640" height="380" fill="url(#b)"/><rect width="640" height="380" fill="url(#g)"/>{txt(18,20,labels[kind],10,"#8baab2")}{body}</svg>'
-for kind in ['hero']+[p['kind'] for p in PROJECTS]: (ASSETS/f'{kind}.svg').write_text(svg(kind),encoding='utf8')
+for kind in ['hero',INTEGRATOR_CARD['kind']]+[p['kind'] for p in PROJECTS]: (ASSETS/f'{kind}.svg').write_text(svg(kind),encoding='utf8')
 (ASSETS/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#121c25"/><path d="M40 18H25l-6 8 22 12-6 8H19" stroke="#6fe4c7" stroke-width="6" fill="none" stroke-linejoin="round"/></svg>')
 (ASSETS/'app.js').write_text('''const menu=document.querySelector(".menu"), nav=document.querySelector(".links"); menu?.addEventListener("click",()=>{const on=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(on));nav.classList.toggle("open",on)});document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{const group=b.closest(".filters");group.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll("[data-category]").forEach(x=>{x.hidden=b.dataset.filter!=="all"&&x.dataset.category!==b.dataset.filter})}));''')
 def layout(title,description,content,active=''):
@@ -78,7 +85,8 @@ def save(path,html):
 def tags(p):return '<div class="tags">'+''.join(f'<span class="tag">{e(t)}</span>' for t in p['tags'])+'</div>'
 def image(p):return f'<img src="/assets/{p["kind"]}.svg" alt="Ilustracja koncepcyjna: {e(p["title"])}" loading="lazy" width="640" height="380">'
 def card(p):
-    return f'<a class="project" href="/projekty/{p["slug"]}/" data-category="{e(p["category"])}">{image(p)}<div class="content"><span class="eyebrow">{e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["subtitle"])}</p>{tags(p)}<span class="more">Poznaj projekt</span></div></a>'
+    href=p.get("href",f'/projekty/{p["slug"]}/')
+    return f'<a class="project" href="{e(href)}" data-category="{e(p["category"])}">{image(p)}<div class="content"><span class="eyebrow">{e(p["category"])}</span><h3>{e(p["title"])}</h3><p>{e(p["subtitle"])}</p>{tags(p)}<span class="more">Poznaj projekt</span></div></a>'
 def heading(k,t,desc=''):return f'<div class="heading"><div><span class="eyebrow">{k}</span><h2>{t}</h2></div>{f"<p>{desc}</p>" if desc else ""}</div>'
 def filters(categories):return '<div class="filters" aria-label="Filtruj kategorię"><button data-filter="all" aria-pressed="true">Wszystkie</button>'+''.join(f'<button data-filter="{e(c)}" aria-pressed="false">{e(c)}</button>' for c in sorted(set(categories)))+'</div>'
 def entries(entries):
@@ -88,7 +96,8 @@ feature=f'<div class="feature"><div class="content"><span class="status">{p["sta
 hero='''<section class="hero"><div class="wrap hero-layout"><div><span class="eyebrow">ARTUR ŚWIDEREK / PORTFOLIO TECHNICZNE</span><h1>Technologia<br>w <span>praktyce.</span></h1><p>Projektuję, programuję i konstruuję. Własne rozwiązania z pogranicza informatyki, elektroniki i mechaniki — od pomysłu do warsztatu.</p><div class="actions"><a class="button primary" href="/projekty/">Poznaj projekty</a><a class="button" href="/dziennik/">Dziennik rozwoju</a></div></div><div class="hero-art"><img src="/assets/hero.svg" alt="Schemat koncepcyjny połączenia systemów sprzedaży, magazynu i produkcji" width="640" height="380"><div class="art-caption mono">PROJEKTOWANIE SYSTEMÓW · ILUSTRACJA KONCEPCYJNA</div></div></div></section>'''
 home=hero+f'<section class="section"><div class="wrap">{heading("GŁÓWNY PROJEKT","R-Parts Develop","Automatyzacja realnych procesów biznesowych.")}{feature}</div></section><section class="section"><div class="wrap">{heading("WARSZTAT PROJEKTOWY","Pozostałe projekty","Elektronika, produkcja, mechanika i automatyka.")}<div class="grid">{"".join(card(p) for p in PROJECTS[1:])}</div></div></section><section class="section"><div class="wrap">{heading("DEV LOG","Dziennik rozwoju","Notatki projektowe, decyzje i kolejne etapy prac.")}{entries(ENTRIES)}<div class="actions"><a class="button" href="/dziennik/">Wszystkie wpisy</a></div></div></section><section class="section"><div class="wrap about-grid"><div><span class="eyebrow">O AUTORZE</span><h2>Artur Świderek</h2><a class="button" href="/o-mnie/">Więcej o mnie</a></div><div><p>Łączę doświadczenie informatyczne z praktyką techniczną i prowadzeniem własnej działalności. Interesują mnie rozwiązania, które nie tylko dobrze wyglądają na schemacie, lecz przede wszystkim sprawdzają się w praktyce.</p></div></div></section>'
 save('',layout('Engineering & Development','Portfolio techniczne Artura Świderka',home))
-save('projekty',layout('Projekty','Katalog projektów technicznych',f'<section class="section"><div class="wrap">{heading("KATALOG","Projekty","Własne rozwiązania, prototypy i obszary rozwoju.")}{filters(p["category"] for p in PROJECTS)}<div class="grid">{"".join(card(p) for p in PROJECTS)}</div></div></section>','projekty/'))
+catalog_projects=[PROJECTS[0], INTEGRATOR_CARD, *PROJECTS[1:]]
+save('projekty',layout('Projekty','Katalog projektów technicznych',f'<section class="section"><div class="wrap">{heading("KATALOG","Projekty","Własne rozwiązania, prototypy i obszary rozwoju.")}{filters(p["category"] for p in catalog_projects)}<div class="grid">{"".join(card(p) for p in catalog_projects)}</div></div></section>','projekty/'))
 def rich_blocks(blocks):
     rendered=[]
     for kind,value in blocks:

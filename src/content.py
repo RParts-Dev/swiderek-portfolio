@@ -126,3 +126,6 @@ ENTRIES.insert(0, {'slug': 'r-parts-integrator',
 
 # Zachowujemy historyczną treść wcześniejszego wpisu i dodajemy odsyłacz do aktualizacji.
 next(en for en in ENTRIES if en["slug"] == "r-parts-architektura")["update"] = {"date": "13.12.2026", "text": "pierwsza integracja katalogu hurtowni działa. Szczegóły kolejnego etapu: ", "slug": "r-parts-integrator", "title": 'RParts Integrator: pierwsza integracja hurtowni'}
+
+# Katalog pokazuje integrator jako osobną pozycję; pełny opis pozostaje w R-Parts Develop.
+INTEGRATOR_CARD = dict(slug="r-parts-integrator", title="RParts Integrator", category="Oprogramowanie", subtitle="Moduł R-Parts Develop: automatyczny import katalogów dostawców, cen i dostępności do SQL Server.", tags=["SQL Server", "PowerShell", "Integracje", "B2B"], kind="integrator", href="/projekty/r-parts-develop/#integrator")
