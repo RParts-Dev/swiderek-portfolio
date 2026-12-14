@@ -21,7 +21,7 @@ RPARTS = {
         ('Panel produkcji', 'Działa', 'Google Apps Script', 'Własny panel organizuje przygotowanie elementów i priorytety cięcia laserowego. Uwzględnia stany magazynowe, rezerwacje, dwukierunkowe powiązania uszczelek oraz czasowe zmiany materiału, wspierając efektywne wykorzystanie arkusza.'),
         ('Automatyzacja przeglądarki', 'Działa / rozwój', 'JavaScript, Tampermonkey', 'Uzupełnienie brakujących funkcji systemów za pomocą skryptów wspierających obsługę sprzedaży i logistyki.'),
         ('Nadzór i kopie zapasowe', 'Działa / rozwój', 'PowerShell, Git, SQL Server', 'Nadzór nad zadaniami, szyfrowane archiwa, weryfikacja integralności i retencja kopii. Kopie bazy integracyjnej są częścią systemu backupu; procedura odtworzenia została sprawdzona na osobnej bazie testowej.'),
-        ('RParts Integrator', 'Działa / rozwój', 'PowerShell, JavaScript, SQL Server', 'Pierwsza działająca integracja katalogu hurtowni: automatyczne pobieranie cennika, sprawdzanie jego poprawności i transakcyjny import cen oraz dostępności. Panel handlowy i powiązania z kartotekami to następny etap.'),
+        ('RParts Integrator', 'Działa / rozwój', 'PowerShell, JavaScript, SQL Server', 'Import katalogu hurtowni, lokalny panel przeglądu dostawców i kartotek Subiekt GT oraz ręczne zarządzanie ich powiązaniami. Reguły rentowności i automatyczna aktualizacja ofert są kolejnym etapem.'),
     ],
     "timeline": [
         ('Początek', 'Narzędzia odpowiadające na realne potrzeby', 'Pierwsze skrypty i automatyzacje powstały jako uzupełnienie programów wykorzystywanych w bieżącej działalności.'),
@@ -29,6 +29,7 @@ RPARTS = {
         ('06.12.2026', 'Porządkowanie architektury i wersjonowanie', 'Rozpoczęcie migracji własnych skryptów do repozytorium Git oraz dokumentowania struktury rozwiązania.'),
         ('07.12.2026', 'Nowe kierunki integracji', 'Rozpoznanie możliwości współpracy z hurtowniami i rozbudowy własnego integratora, także z myślą o części samochodowej.'),
         ('13.12.2026', 'Pierwsza działająca integracja hurtowni', 'Automatyczne pobranie i zweryfikowany import katalogu 13 797 produktów do własnej bazy SQL Server. Rozbudowa systemu kopii zapasowych i test odtwarzania bazy.'),
+        ('14.12.2026', 'Lokalny panel i powiązania towarów', 'Wdrożono przegląd katalogów, odczyt kartotek magazynu własnego oraz dodawanie, edycję i usuwanie powiązań z kodami dostawców. Panel działa lokalnie w tle, a operacje handlowe pozostają oddzielone.'),
         ('Kolejny etap', 'Rozwój bez zakłócania działających procesów', 'Dalsze rozdzielanie modułów, rozwijanie mechanizmów nadzoru i stopniowe wdrażanie zweryfikowanych integracji.'),
     ]
 }
@@ -39,7 +40,7 @@ PROJECTS[0]["sections"] = [
 ENTRIES.insert(0, dict(slug="r-parts-architektura",date="2026-12-12",title="R-Parts Develop: od skryptów do ekosystemu",category="Oprogramowanie",project="r-parts-develop",summary="Publiczny przegląd modułów, przepływu danych i kierunków integracji.",body=["R-Parts Develop wyrasta z praktycznych potrzeb prowadzenia sprzedaży części i organizacji produkcji. Zamiast budować wszystko od zera, rozwijane są narzędzia współpracujące z istniejącymi aplikacjami.", "W aktualnym opisie rozdzielam automatyzację sprzedaży, synchronizację stanów, panel produkcji, narzędzia przeglądarkowe oraz nadzór. Rozpoznanie integracji dostawców jest osobnym obszarem rozwoju, nie gotową deklaracją funkcjonalności.", "Dokumentacja publiczna opisuje cele, technologie i zależności na poziomie koncepcyjnym. Kod produkcyjny, konfiguracja połączeń, dane klientów oraz dostępy nie są publikowane."]))
 
 RPARTS["integrator"] = {'title': 'RParts Integrator',
- 'summary': 'Własna warstwa danych dostawców, niezależna od magazynu firmy.',
+ 'summary': 'Lokalny panel łączący katalogi dostawców z kartotekami magazynu własnego.',
  'stats': [('13 797', 'Unikalnych pozycji w pierwszym zaimportowanym katalogu hurtowni.'),
            ('67 sekund',
             'Cały przebieg pobrania, walidacji, importu i retencji w udanej próbie z 13.12.2026.'),
@@ -59,14 +60,14 @@ RPARTS["integrator"] = {'title': 'RParts Integrator',
              'Kopie zapasowe bazy są weryfikowane, a ich odtworzenie sprawdzono w odizolowanej bazie '
              'testowej przed pierwszym importem produktów. Nowy moduł nie zmienia bezpośrednio kartotek, '
              'stanów magazynu własnego ani aktywnych ofert.'),
+            ('h2', 'Lokalny panel zarządzania katalogiem'),
+            ('p', 'Wersja 0.3.3 udostępnia przegląd dostawców, podsumowanie ostatnich importów, wyszukiwanie i filtrowanie katalogów oraz odczyt kartotek towarów i kompletów z Subiekt GT. Własny stan fizyczny, rezerwacje i minimum magazynowe są prezentowane oddzielnie od stanów dostawców.'),
+            ('p', 'Własna warstwa powiązań pozwala przypisać do jednej kartoteki kilka alternatywnych źródeł zakupu, określić ich priorytet, rodzaj relacji (produkt identyczny lub wymagający obróbki), aktywność i uwagi. Działa dodawanie, edycja, dezaktywacja i usuwanie relacji; zapis nie zmienia danych w Subiekt GT ani ofert sprzedażowych.'),
+            ('p', 'Panel wykorzystuje Node.js, JavaScript, PowerShell i SQL Server. Uruchamia się lokalnie w tle, ma logi i procedurę kontrolowanej aktualizacji z kopią poprzedniej wersji. Nie jest wystawiony do internetu.'),
             ('h2', 'Kierunek dalszego rozwoju'),
-            ('p',
-             'Planowany panel integratora umożliwi ręczne powiązania kartotek Subiekt GT z kodami wielu '
-             'dostawców, wybór alternatywnych źródeł zakupu, kalkulację rentowności i analizę rotacji. '
-             'Kolejnym krokiem będzie kontrola dostępności oraz czasu realizacji ofert z rozróżnieniem '
-             'magazynu własnego i dostępności u dostawców.')],
- 'note': 'Etap pozyskiwania i zapisu danych działa. Panel zarządzania asortymentem, automatyczna '
-         'aktualizacja ofert i reguły handlowe są na etapie planowania.'}
+            ('p', 'Następne etapy to kontrola aktualności i pełności danych dostawców, kalkulacja rentowności, analiza rotacji oraz reguły dostępności i czasu wysyłki. Planuję niezależne włączanie sprzedaży z magazynu każdej hurtowni oraz obsługę kompletów i produktów wymagających obróbki. Przy wspólnych składnikach kluczowe będzie niedublowanie dostępności.')],
+ 'note': 'Stan na 14.12.2026: panel i ręczne powiązania działają. Cykliczna synchronizacja wymaga dalszej weryfikacji odporności na przerwy po stronie dostawcy. Kalkulacja rentowności i automatyczne sterowanie ofertami są planowane.',
+ 'journal_slug': 'r-parts-integrator-powiazania'}
 
 ENTRIES.insert(0, {'slug': 'r-parts-integrator',
  'date': '2026-12-13',
@@ -128,4 +129,37 @@ ENTRIES.insert(0, {'slug': 'r-parts-integrator',
 next(en for en in ENTRIES if en["slug"] == "r-parts-architektura")["update"] = {"date": "13.12.2026", "text": "pierwsza integracja katalogu hurtowni działa. Szczegóły kolejnego etapu: ", "slug": "r-parts-integrator", "title": 'RParts Integrator: pierwsza integracja hurtowni'}
 
 # Katalog pokazuje integrator jako osobną pozycję; pełny opis pozostaje w R-Parts Develop.
-INTEGRATOR_CARD = dict(slug="r-parts-integrator", title="RParts Integrator", category="Oprogramowanie", subtitle="Moduł R-Parts Develop: automatyczny import katalogów dostawców, cen i dostępności do SQL Server.", tags=["SQL Server", "PowerShell", "Integracje", "B2B"], kind="integrator", href="/projekty/r-parts-develop/#integrator")
+INTEGRATOR_CARD = dict(slug="r-parts-integrator", title="RParts Integrator", category="Oprogramowanie", subtitle="Moduł R-Parts Develop: katalogi dostawców, kartoteki Subiekt GT i własne powiązania produktów.", tags=["SQL Server", "PowerShell", "Integracje", "B2B"], kind="integrator", href="/projekty/r-parts-develop/#integrator")
+
+
+# 14.12.2026 — kolejny etap wdrożenia, bez zmieniania historycznego wpisu.
+ENTRIES.insert(0, {
+    "slug": "r-parts-integrator-powiazania",
+    "date": "2026-12-14",
+    "title": "RParts Integrator: od katalogu do powiązań produktów",
+    "category": "Oprogramowanie",
+    "project": "r-parts-develop",
+    "summary": "Lokalny panel, odczyt magazynu własnego i ręczne mapowanie kartotek na alternatywne źródła zakupu.",
+    "body": [],
+    "blocks": [
+        ("h2", "Dwie warstwy danych, jedno narzędzie"),
+        ("p", "Po uruchomieniu importu katalogu hurtowni liczącego 13 797 unikalnych pozycji przyszedł czas na wykorzystanie tych danych. Własny panel pozwala przeglądać ceny netto, dostępność i daty importów oraz wyszukiwać towary według kodu, nazwy i kodu kreskowego. Odczytuje również kartoteki Subiekt GT, stany fizyczne, rezerwacje, minima magazynowe i informacje o kompletach."),
+        ("h2", "Powiązanie nie zawsze oznacza identyczny produkt"),
+        ("p", "W sprzedaży części motocyklowych jedna kartoteka może mieć kilka alternatywnych źródeł zakupu. Przykładem jest łańcuch, który przed sprzedażą wymaga skrócenia i zakucia. Zależnie od dostępności można wykorzystać odpowiednio dobrany dłuższy wariant. Dlatego powiązania są utrzymywane w osobnej bazie zamiast polegać wyłącznie na historii zakupów lub zgodności kodu EAN."),
+        ("p", "W wersji 0.3.3 można tworzyć, edytować, dezaktywować i usuwać powiązania z dostawcami, nadawać im priorytety i rozróżniać produkty identyczne od tych wymagających obróbki. Mechanizm kontroluje duplikaty oraz konflikty edycji i sygnalizuje współdzielenie tego samego zasobu dostawcy przez inne aktywne relacje."),
+        ("h2", "Kolejny krok: bezpieczne decyzje handlowe"),
+        ("p", "Same powiązania nie uruchamiają sprzedaży. Docelowo integrator ma rozróżniać dostępność w magazynie własnym i u dostawców, uwzględniać koszt obróbki i kompletowania oraz proponować cenę i czas realizacji. Produkty o większej rotacji będzie można przenosić do własnego magazynu. Dla kompletów planowane jest wykorzystanie minimum magazynowego jako limitu sprzedaży z zewnętrznych źródeł; wartość zero oznacza brak zgody na tę formę sprzedaży."),
+        ("p", "Istotne będzie także niezależne wstrzymywanie dostępności każdej hurtowni i ocena aktualności jej danych. Przed włączeniem automatycznego sterowania ofertami trzeba potwierdzić pokrycie katalogu, w tym pozycje ze stanem zerowym, oraz zachowanie procesu w razie niedostępności systemu dostawcy."),
+        ("h2", "Technologia i wdrożenie"),
+        ("p", "Panel korzysta z Node.js, JavaScript, PowerShell i SQL Server. Został wdrożony na lokalnym serwerze, działa w tle i nie wymaga udostępniania go przez internet. Procedura aktualizacji przewiduje kontrolę wersji plików, kopię poprzedniego wydania i test działania po wdrożeniu. Cykliczne pobieranie katalogu jest odrębnym procesem; po zaobserwowanych nocnych przerwach w B2B pozostaje do ponownej weryfikacji."),
+    ],
+    "note": "Działające funkcje to import, lokalny przegląd danych i ręczne powiązania. Automatyczne zmiany cen, stanów ofert i czasu dostawy nie są jeszcze wdrożone. Publiczny opis nie ujawnia danych handlowych ani konfiguracji.",
+    "project_anchor": "integrator",
+    "project_label": "Zobacz moduł RParts Integrator",
+})
+next(en for en in ENTRIES if en["slug"] == "r-parts-integrator")["update"] = {
+    "date": "14.12.2026",
+    "text": "lokalny panel i ręczne powiązania są już wdrożone. Kolejny etap opisuję w artykule: ",
+    "slug": "r-parts-integrator-powiazania",
+    "title": "RParts Integrator: od katalogu do powiązań produktów",
+}

@@ -112,7 +112,7 @@ def rich_blocks(blocks):
 def integrator_detail():
     data=RPARTS["integrator"]
     stats=''.join(f'<article class="module-card"><h3>{e(value)}</h3><p>{e(desc)}</p></article>' for value,desc in data["stats"])
-    return f'<section class="section" id="integrator" style="scroll-margin-top:76px"><div class="wrap">{heading("INTEGRACJE DOSTAWCÓW",e(data["title"]),e(data["summary"]))}<div class="grid module-grid">{stats}</div></div></section><section class="section"><div class="wrap prose">{rich_blocks(data["blocks"])}<div class="note">{e(data["note"])}</div><a class="button" href="/dziennik/r-parts-integrator/">Czytaj wpis w dzienniku rozwoju</a></div></section>'
+    return f'<section class="section" id="integrator" style="scroll-margin-top:76px"><div class="wrap">{heading("INTEGRACJE DOSTAWCÓW",e(data["title"]),e(data["summary"]))}<div class="grid module-grid">{stats}</div></div></section><section class="section"><div class="wrap prose">{rich_blocks(data["blocks"])}<div class="note">{e(data["note"])}</div><a class="button" href="/dziennik/{e(data.get("journal_slug","r-parts-integrator"))}/">Czytaj najnowszy wpis w dzienniku rozwoju</a></div></section>'
 
 def journal_content(en):
     body=rich_blocks(en["blocks"]) if "blocks" in en else ''.join(f'<p>{e(t)}</p>' for t in en["body"])
