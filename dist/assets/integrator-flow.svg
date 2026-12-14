@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="938" viewBox="0 0 760 938" role="img" aria-labelledby="title desc">
+  <title id="title">RParts Integrator – przepływ danych</title>
+  <desc id="desc">Katalogi hurtowni są importowane do niezależnej bazy SQL. Lokalny panel odczytuje kartoteki Subiekta GT oraz katalogi hurtowni i zapisuje ręczne powiązania we własnej bazie SQL. Planowana warstwa reguł handlowych ma sterować cenami, dostępnością i czasem wysyłki ofert Allegro i innych kanałów. Sello NX pozostaje odpowiedzialne za zamówienia.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#29404e" opacity=".33"/></pattern>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12222c"/><stop offset="1" stop-color="#0b141d"/></linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153b39"/><stop offset="1" stop-color="#122b31"/></linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#6fe4c7" stroke-width="1.5"/></marker>
+    <marker id="plan-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 8 4.5 0 9" fill="none" stroke="#e6bb76" stroke-width="1.5"/></marker>
+    <style>
+      text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#e8edf3}
+      .head{font-size:27px;font-weight:720}
+      .body{font-size:21px;fill:#b6c8d5}
+      .label{font-size:16px;letter-spacing:1.6px;font-weight:680}
+      .caption{font-size:17px;fill:#b6c8d5}
+      .teal{fill:#6fe4c7}
+      .amber{fill:#e6bb76}
+      .box{fill:#12232e;stroke:#4b6879;stroke-width:1.5}
+      .path{fill:none;stroke:#6fe4c7;stroke-width:2.4;marker-end:url(#arrow);stroke-linejoin:round}
+      .planned{fill:none;stroke:#e6bb76;stroke-width:2.1;stroke-dasharray:7 6;marker-end:url(#plan-arrow)}
+      .planned-box{fill:#251f20;stroke:#d6aa63;stroke-width:1.8;stroke-dasharray:8 6}
+    </style>
+  </defs>
+  <rect width="760" height="938" rx="16" fill="url(#base)"/>
+  <rect x="1" y="1" width="758" height="936" rx="15" fill="url(#grid)" stroke="#38525f"/>
+  <text x="32" y="43" class="head">Przepływ danych</text>
+  <text x="728" y="40" text-anchor="end" class="label teal">R-PARTS DEVELOP</text>
+
+  <!-- Actual input systems -->
+  <text x="32" y="85" class="label" fill="#b6c8d5">ŹRÓDŁA DANYCH</text>
+  <rect x="32" y="102" width="332" height="122" rx="12" class="box"/>
+  <rect x="396" y="102" width="332" height="122" rx="12" class="box"/>
+  <!-- package icon -->
+  <path d="M53 130l17-9 17 9v20l-17 9-17-9z M53 130l17 9 17-9 M70 139v20" stroke="#6fe4c7" stroke-width="2" stroke-linejoin="round" fill="none"/>
+  <text x="101" y="143" class="head">Hurtownie</text>
+  <text x="54" y="184" class="body">Kody · ceny · stany</text>
+  <text x="54" y="209" class="caption">Katalog B2B / XLSX</text>
+  <!-- warehouse icon -->
+  <path d="M418 139l16-14 17 14v19h-33z M424 158v-14h21v14 M427 149h15 M427 153h15" fill="none" stroke="#7daeff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="466" y="143" class="head">Subiekt GT</text>
+  <text x="418" y="184" class="body">Towary · komplety</text>
+  <text x="418" y="209" class="caption">Magazyn własny</text>
+
+  <path d="M198 224V260" class="path"/>
+  <path d="M562 224V260" class="path"/>
+
+  <rect x="32" y="265" width="332" height="116" rx="12" class="box"/>
+  <rect x="396" y="265" width="332" height="116" rx="12" class="box"/>
+  <text x="54" y="299" class="head">Import i walidacja</text>
+  <text x="54" y="331" class="body">SQL Server</text>
+  <text x="54" y="358" class="caption">Niezależna baza integracyjna</text>
+  <text x="418" y="299" class="head">Odczyt danych</text>
+  <text x="418" y="331" class="body">Stan · rezerwacje · min.</text>
+  <text x="418" y="358" class="caption">Bez zmian w kartotekach GT</text>
+
+  <path d="M198 386V430" class="path" marker-start="url(#arrow)"/>
+  <path d="M562 381V430" class="path"/>
+
+  <rect x="32" y="436" width="696" height="174" rx="13" fill="url(#core)" stroke="#6fe4c7" stroke-width="2"/>
+  <text x="54" y="463" class="label teal">DZIAŁA LOKALNIE</text>
+  <text x="54" y="500" font-size="36" font-weight="750">RParts Integrator</text>
+  <text x="54" y="534" class="body">Katalogi · kartoteki · powiązania</text>
+  <text x="54" y="563" class="body">Alternatywne źródła · priorytety</text>
+  <text x="54" y="590" class="caption">Ręczny zapis powiązań do własnej bazy SQL</text>
+  <!-- compact link symbol -->
+  <g transform="translate(666 470)" stroke="#6fe4c7" stroke-width="3" fill="none" stroke-linecap="round"><rect x="-15" y="-6" width="27" height="14" rx="7" transform="rotate(-42) translate(-9 0)"/><rect x="-15" y="-6" width="27" height="14" rx="7" transform="rotate(-42) translate(10 0)"/><path d="M-6 6l12-12"/></g>
+
+  <!-- Future layer and explicit ownership -->
+  <path d="M380 610V650" class="planned"/>
+  <rect x="32" y="655" width="696" height="112" rx="12" class="planned-box"/>
+  <text x="54" y="682" class="label amber">PLANOWANE</text>
+  <text x="54" y="715" class="head">Reguły handlowe</text>
+  <text x="54" y="747" class="body">Rentowność · dostępność · czas wysyłki</text>
+  <path d="M380 767V803" class="planned"/>
+  <rect x="32" y="808" width="696" height="70" rx="10" class="planned-box"/>
+  <text x="54" y="838" font-size="24" font-weight="680">Oferty Allegro i innych kanałów</text>
+  <text x="54" y="862" class="caption">Planowane sterowanie cenami i dostępnością</text>
+  <path d="M32 894H728" stroke="#38525f"/>
+  <text x="32" y="920" class="caption">Zamówienia: nadal Sello NX.</text>
+  <line x1="505" y1="914" x2="543" y2="914" stroke="#6fe4c7" stroke-width="3"/>
+  <text x="550" y="920" class="caption">Działa</text>
+  <line x1="628" y1="914" x2="665" y2="914" stroke="#e6bb76" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="674" y="920" class="caption">Plan</text>
+</svg>

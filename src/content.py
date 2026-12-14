@@ -163,3 +163,13 @@ next(en for en in ENTRIES if en["slug"] == "r-parts-integrator")["update"] = {
     "slug": "r-parts-integrator-powiazania",
     "title": "RParts Integrator: od katalogu do powiązań produktów",
 }
+
+
+# Ilustracja koncepcyjna procesu, wspólna dla dziennika i karty projektu.
+INTEGRATOR_FLOW_FIGURE = ("figure", (
+    "integrator-flow.svg",
+    "Schemat: katalogi hurtowni trafiają przez import i walidację do osobnej bazy SQL; Subiekt GT jest odczytywany przez panel. Ręczne powiązania są zapisywane w bazie integracyjnej. Przyszłe reguły mają sterować ofertami; zamówienia pozostają w Sello NX.",
+    "Schemat funkcjonalny. Linie ciągłe przedstawiają działający przepływ danych, przerywane – planowane reguły i sterowanie ofertami. Cykliczny import wymaga dalszej weryfikacji."
+))
+next(en for en in ENTRIES if en["slug"] == "r-parts-integrator-powiazania")["blocks"].insert(2, INTEGRATOR_FLOW_FIGURE)
+RPARTS["integrator"]["blocks"].insert(0, INTEGRATOR_FLOW_FIGURE)

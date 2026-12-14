@@ -7,6 +7,7 @@ from content import PROJECTS, ENTRIES, RPARTS, INTEGRATOR_CARD
 ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'; ASSETS=DIST/'assets'; ASSETS.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(ROOT/'src/style.css',ASSETS/'style.css')
+shutil.copyfile(ROOT/'src/integrator-flow.svg', ASSETS/'integrator-flow.svg')
 STYLE_VERSION=sha256((ASSETS/'style.css').read_bytes()).hexdigest()[:12]
 def svg(kind):
     def rect(x,y,w,h,fill='#14242e',stroke='#527582',r=7):
@@ -103,6 +104,9 @@ def rich_blocks(blocks):
     for kind,value in blocks:
         if kind in ("h2","p"):
             rendered.append(f'<{kind}>{e(value)}</{kind}>')
+        elif kind=="figure":
+            asset, alt, caption = value
+            rendered.append(f'<figure style="margin:28px 0 36px"><a href="/assets/{e(asset)}" aria-label="Otwórz schemat w pełnym rozmiarze"><img src="/assets/{e(asset)}" alt="{e(alt)}" width="760" height="938" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px"></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:12px">{e(caption)} <a href="/assets/{e(asset)}" style="color:var(--accent);text-decoration:underline">Powiększ schemat</a></figcaption></figure>')
         elif kind=="ul":
             rendered.append('<ul>'+''.join('<li>'+''.join(f'<strong>{e(text)}</strong>' if bold else e(text) for bold,text in parts)+'</li>' for parts in value)+'</ul>')
         else:
