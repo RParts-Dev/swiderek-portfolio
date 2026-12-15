@@ -1,5 +1,5 @@
 PROJECTS = [
-dict(slug="r-parts-develop",title="R-Parts Develop",category="Oprogramowanie",status="W rozwoju",subtitle="Własny ekosystem automatyzacji sprzedaży, produkcji i integracji katalogów dostawców.",description="Własny ekosystem automatyzacji sprzedaży, magazynu i produkcji. Rozwijany na podstawie rzeczywistych potrzeb firmy R-Parts, obejmuje także import katalogów dostawców do niezależnej bazy danych.",tags=["SQL","PowerShell","JavaScript","Git","API"],sections=[("Cel projektu","Ograniczyć ręczne przepisywanie danych, uporządkować przepływ informacji i połączyć istniejące narzędzia bez konieczności wymiany całego zaplecza informatycznego."),("Zakres prac","Integracje z Subiektem GT i Sello NX, synchronizacja stanów magazynowych, obsługa procesów sprzedaży oraz własne narzędzia przeglądarkowe. Rozwijany jest także panel wspomagający organizację produkcji."),("Kierunek rozwoju","Modułowa architektura, zarządzanie wersjami w Git, większa odporność na błędy i kolejne integracje z dostawcami. Szczegóły konfiguracji i kod produkcyjny pozostają niepubliczne.")],kind="software"),
+dict(slug="r-parts-develop",title="R-PARTS Develop",category="Oprogramowanie",status="W rozwoju",subtitle="Własny ekosystem automatyzacji sprzedaży, produkcji i integracji katalogów dostawców.",description="Własny ekosystem automatyzacji sprzedaży, magazynu i produkcji. Rozwijany na podstawie rzeczywistych potrzeb firmy R-PARTS, obejmuje także import katalogów dostawców do niezależnej bazy danych.",tags=["SQL","PowerShell","JavaScript","Git","API"],sections=[("Cel projektu","Ograniczyć ręczne przepisywanie danych, uporządkować przepływ informacji i połączyć istniejące narzędzia bez konieczności wymiany całego zaplecza informatycznego."),("Zakres prac","Integracje z Subiektem GT i Sello NX, synchronizacja stanów magazynowych, obsługa procesów sprzedaży oraz własne narzędzia przeglądarkowe. Rozwijany jest także panel wspomagający organizację produkcji."),("Kierunek rozwoju","Modułowa architektura, zarządzanie wersjami w Git, większa odporność na błędy i kolejne integracje z dostawcami. Szczegóły konfiguracji i kod produkcyjny pozostają niepubliczne.")],kind="software"),
 dict(slug="olejarka",title="Automatyczna olejarka łańcucha",category="Elektronika",status="W rozwoju",subtitle="Kompaktowy sterownik smarowania do motocykla.",description="Kolejna generacja własnej olejarki motocyklowej: od analogowego układu czasowego do kompaktowego sterownika opartego na mikrokontrolerze.",tags=["ATtiny85","NE555","12 V","Prototyp"],sections=[("Punkt wyjścia","Pierwsza konstrukcja wykorzystywała układ czasowy NE555. Projekt powstawał z myślą o wygodnej regulacji dawkowania oleju podczas jazdy."),("Nowa generacja","Rozważany jest niewielki moduł Digispark ATtiny85 z regulacją czasu i sterowaniem elektrozaworem. Priorytetem jest mały rozmiar, prostota obsługi i odporność na warunki motocyklowe."),("Następne kroki","Prototyp elektroniki, test sterowania zaworem i projektu obudowy drukowanej w 3D. Schemat i parametry końcowe zostaną opisane po weryfikacji.")],kind="oiler"),
 dict(slug="elektronika",title="Elektronika i sterowniki",category="Elektronika",status="Obszar projektowy",subtitle="Małe układy zaprojektowane do konkretnych zastosowań.",description="Praktyczna elektronika: sterowanie, elementy wykonawcze, prototypowanie i szukanie możliwie prostych rozwiązań.",tags=["Układy czasowe","Mikrokontrolery","Prototypowanie"],sections=[("Podejście","Najpierw funkcja i warunki pracy, później wybór układu. Istotne są dostępność części, prostota naprawy i kompaktowa konstrukcja."),("Obszary zainteresowań","Układy analogowe, mikrokontrolery, sterowanie cewkami i interfejsy użytkownika."),("Dokumentacja","Przyszłe wpisy będą obejmować założenia, prototypy i wnioski z prób.")],kind="electronics"),
 dict(slug="laser-co2",title="Laser CO₂ i produkcja",category="Produkcja",status="W użyciu",subtitle="Od rysunku wektorowego do gotowego elementu.",description="Projektowanie uszczelek technicznych i przygotowywanie produkcji na własnym laserze CO₂. Połączenie pracy z geometrią, materiałem i optymalizacją cięcia.",tags=["CAD","SVG","CO₂","Uszczelki"],sections=[("Proces","Przygotowanie geometrii, kontrola konturów, rozłożenie elementów na arkuszu oraz wykonanie detali."),("Cel optymalizacji","Zmniejszenie strat materiału i ryzyka pokrywających się konturów, a także usprawnienie przygotowania zleceń."),("Dalszy rozwój","Automatyzacja układania elementów i kontroli plików wektorowych, bez publikowania katalogu produkcyjnego.")],kind="laser"),
@@ -9,7 +9,7 @@ dict(slug="automatyka",title="Automatyka i PLC",category="Automatyka",status="Na
 ]
 ENTRIES=[
 dict(slug="katalog-projektow",date="2026-12-12",title="Otwarcie dziennika projektów",category="Portfolio",project=None,summary="Jedno miejsce na projekty, ich założenia i praktyczne wnioski.",body=["Portfolio łączy projekty informatyczne, elektroniczne i mechaniczne. Zamiast samej listy umiejętności będzie pokazywać konkretne problemy i sposoby ich rozwiązywania.","Dziennik ma dokumentować etapy pracy, decyzje projektowe oraz wnioski. Publikowane materiały będą wolne od danych klientów, haseł i konfiguracji produkcyjnych."]),
-dict(slug="porzadkowanie-automatyzacji",date="2026-12-06",title="R-Parts Develop: porządkowanie kodu i wersji",category="Oprogramowanie",project="r-parts-develop",summary="Migracja własnych skryptów do repozytorium i uporządkowanie dokumentacji.",body=["Rozpoczęte porządkowanie skryptów automatyzujących pracę i wprowadzenie kontroli wersji w Git. Dokumentacja ma ułatwiać zrozumienie zależności między poszczególnymi narzędziami.","Kolejne wyzwanie to rozbudowa integracji i odporności na błędy bez zakłócania działających procesów. Publiczny opis pozostaje na poziomie architektury i doświadczeń."]),
+dict(slug="porzadkowanie-automatyzacji",date="2026-12-06",title="R-PARTS Develop: porządkowanie kodu i wersji",category="Oprogramowanie",project="r-parts-develop",summary="Migracja własnych skryptów do repozytorium i uporządkowanie dokumentacji.",body=["Rozpoczęte porządkowanie skryptów automatyzujących pracę i wprowadzenie kontroli wersji w Git. Dokumentacja ma ułatwiać zrozumienie zależności między poszczególnymi narzędziami.","Kolejne wyzwanie to rozbudowa integracji i odporności na błędy bez zakłócania działających procesów. Publiczny opis pozostaje na poziomie architektury i doświadczeń."]),
 dict(slug="olejarka-attiny85",date="2026-12-05",title="Olejarka: w stronę mniejszego sterownika",category="Elektronika",project="olejarka",summary="ATtiny85 jako punkt wyjścia do nowej generacji olejarki.",body=["Dotychczasowy układ oparty na NE555 stał się punktem wyjścia do kolejnej konstrukcji. Nowy sterownik ma zająć mniej miejsca i dawać swobodę w kształtowaniu logiki czasowej.","Na tym etapie wybierane są elementy sterowania, regulacji i obudowy. Finalne wartości oraz rozwiązania zostaną opublikowane dopiero po sprawdzeniu prototypu."])
 ]
 
@@ -21,7 +21,7 @@ RPARTS = {
         ('Panel produkcji', 'Działa', 'Google Apps Script', 'Własny panel organizuje przygotowanie elementów i priorytety cięcia laserowego. Uwzględnia stany magazynowe, rezerwacje, dwukierunkowe powiązania uszczelek oraz czasowe zmiany materiału, wspierając efektywne wykorzystanie arkusza.'),
         ('Automatyzacja przeglądarki', 'Działa / rozwój', 'JavaScript, Tampermonkey', 'Uzupełnienie brakujących funkcji systemów za pomocą skryptów wspierających obsługę sprzedaży i logistyki.'),
         ('Nadzór i kopie zapasowe', 'Działa / rozwój', 'PowerShell, Git, SQL Server', 'Nadzór nad zadaniami, szyfrowane archiwa, weryfikacja integralności i retencja kopii. Kopie bazy integracyjnej są częścią systemu backupu; procedura odtworzenia została sprawdzona na osobnej bazie testowej.'),
-        ('RParts Integrator', 'Działa / rozwój', 'PowerShell, JavaScript, SQL Server', 'Import katalogu hurtowni, lokalny panel przeglądu dostawców i kartotek Subiekt GT oraz ręczne zarządzanie ich powiązaniami. Reguły rentowności i automatyczna aktualizacja ofert są kolejnym etapem.'),
+        ('R-PARTS Integrator', 'Działa / rozwój', 'PowerShell, JavaScript, SQL Server', 'Import katalogu hurtowni, lokalny panel przeglądu dostawców i kartotek Subiekt GT oraz ręczne zarządzanie ich powiązaniami. Reguły rentowności i automatyczna aktualizacja ofert są kolejnym etapem.'),
     ],
     "timeline": [
         ('Początek', 'Narzędzia odpowiadające na realne potrzeby', 'Pierwsze skrypty i automatyzacje powstały jako uzupełnienie programów wykorzystywanych w bieżącej działalności.'),
@@ -34,12 +34,12 @@ RPARTS = {
     ]
 }
 PROJECTS[0]["sections"] = [
-    ("Dlaczego powstał R-Parts Develop?", "W sprzedaży i produkcji część operacji wymagała ręcznej obsługi, a gotowe aplikacje nie zawsze oferowały potrzebne funkcje. Zamiast wymieniać całe zaplecze, rozwijam własne narzędzia uzupełniające istniejące systemy. Celem jest mniej ręcznej pracy i większa spójność danych."),
+    ("Dlaczego powstał R-PARTS Develop?", "W sprzedaży i produkcji część operacji wymagała ręcznej obsługi, a gotowe aplikacje nie zawsze oferowały potrzebne funkcje. Zamiast wymieniać całe zaplecze, rozwijam własne narzędzia uzupełniające istniejące systemy. Celem jest mniej ręcznej pracy i większa spójność danych."),
     ("Założenia techniczne", "Projekt jest rozwijany modułowo: istniejące systemy pozostają podstawą pracy, a własne skrypty, integracje i panele rozwiązują konkretne problemy. Kontrola wersji, nadzór i kopie zapasowe pomagają rozwijać narzędzia w sposób uporządkowany."),
 ]
-ENTRIES.insert(0, dict(slug="r-parts-architektura",date="2026-12-12",title="R-Parts Develop: od skryptów do ekosystemu",category="Oprogramowanie",project="r-parts-develop",summary="Publiczny przegląd modułów, przepływu danych i kierunków integracji.",body=["R-Parts Develop wyrasta z praktycznych potrzeb prowadzenia sprzedaży części i organizacji produkcji. Zamiast budować wszystko od zera, rozwijane są narzędzia współpracujące z istniejącymi aplikacjami.", "W aktualnym opisie rozdzielam automatyzację sprzedaży, synchronizację stanów, panel produkcji, narzędzia przeglądarkowe oraz nadzór. Rozpoznanie integracji dostawców jest osobnym obszarem rozwoju, nie gotową deklaracją funkcjonalności.", "Dokumentacja publiczna opisuje cele, technologie i zależności na poziomie koncepcyjnym. Kod produkcyjny, konfiguracja połączeń, dane klientów oraz dostępy nie są publikowane."]))
+ENTRIES.insert(0, dict(slug="r-parts-architektura",date="2026-12-12",title="R-PARTS Develop: od skryptów do ekosystemu",category="Oprogramowanie",project="r-parts-develop",summary="Publiczny przegląd modułów, przepływu danych i kierunków integracji.",body=["R-PARTS Develop wyrasta z praktycznych potrzeb prowadzenia sprzedaży części i organizacji produkcji. Zamiast budować wszystko od zera, rozwijane są narzędzia współpracujące z istniejącymi aplikacjami.", "W aktualnym opisie rozdzielam automatyzację sprzedaży, synchronizację stanów, panel produkcji, narzędzia przeglądarkowe oraz nadzór. Rozpoznanie integracji dostawców jest osobnym obszarem rozwoju, nie gotową deklaracją funkcjonalności.", "Dokumentacja publiczna opisuje cele, technologie i zależności na poziomie koncepcyjnym. Kod produkcyjny, konfiguracja połączeń, dane klientów oraz dostępy nie są publikowane."]))
 
-RPARTS["integrator"] = {'title': 'RParts Integrator',
+RPARTS["integrator"] = {'title': 'R-PARTS Integrator',
  'summary': 'Lokalny panel łączący katalogi dostawców z kartotekami magazynu własnego.',
  'stats': [('13 797', 'Unikalnych pozycji w pierwszym zaimportowanym katalogu hurtowni.'),
            ('67 sekund',
@@ -71,7 +71,7 @@ RPARTS["integrator"] = {'title': 'RParts Integrator',
 
 ENTRIES.insert(0, {'slug': 'r-parts-integrator',
  'date': '2026-12-13',
- 'title': 'RParts Integrator: pierwsza integracja hurtowni',
+ 'title': 'R-PARTS Integrator: pierwsza integracja hurtowni',
  'category': 'Oprogramowanie',
  'project': 'r-parts-develop',
  'summary': 'Automatyczny import 13 797 produktów do SQL Server, walidacja danych i zabezpieczenie ciągłości '
@@ -79,7 +79,7 @@ ENTRIES.insert(0, {'slug': 'r-parts-integrator',
  'body': [],
  'blocks': [('h2', 'Od katalogu hurtowni do własnej bazy danych'),
             ('p',
-             'Kolejnym obszarem rozwoju R-Parts Develop jest integrator dostawców. Chcę móc oceniać '
+             'Kolejnym obszarem rozwoju R-PARTS Develop jest integrator dostawców. Chcę móc oceniać '
              'dostępność i opłacalność asortymentu bez ręcznego sprawdzania kolejnych produktów oraz bez '
              'uzależniania dalszej rozbudowy systemu od jednego dostawcy.'),
             ('p',
@@ -123,20 +123,20 @@ ENTRIES.insert(0, {'slug': 'r-parts-integrator',
  'note': 'Opis publiczny przedstawia funkcje i wyniki testów. Nie zawiera danych dostępowych, cen zakupu, '
          'kodu produkcyjnego ani informacji identyfikujących dostawcę.',
  'project_anchor': 'integrator',
- 'project_label': 'Zobacz moduł RParts Integrator'})
+ 'project_label': 'Zobacz moduł R-PARTS Integrator'})
 
 # Zachowujemy historyczną treść wcześniejszego wpisu i dodajemy odsyłacz do aktualizacji.
-next(en for en in ENTRIES if en["slug"] == "r-parts-architektura")["update"] = {"date": "13.12.2026", "text": "pierwsza integracja katalogu hurtowni działa. Szczegóły kolejnego etapu: ", "slug": "r-parts-integrator", "title": 'RParts Integrator: pierwsza integracja hurtowni'}
+next(en for en in ENTRIES if en["slug"] == "r-parts-architektura")["update"] = {"date": "13.12.2026", "text": "pierwsza integracja katalogu hurtowni działa. Szczegóły kolejnego etapu: ", "slug": "r-parts-integrator", "title": 'R-PARTS Integrator: pierwsza integracja hurtowni'}
 
-# Katalog pokazuje integrator jako osobną pozycję; pełny opis pozostaje w R-Parts Develop.
-INTEGRATOR_CARD = dict(slug="r-parts-integrator", title="RParts Integrator", category="Oprogramowanie", subtitle="Moduł R-Parts Develop: katalogi dostawców, kartoteki Subiekt GT i własne powiązania produktów.", tags=["SQL Server", "PowerShell", "Integracje", "B2B"], kind="integrator", href="/projekty/r-parts-develop/#integrator")
+# Katalog pokazuje integrator jako osobną pozycję; pełny opis pozostaje w R-PARTS Develop.
+INTEGRATOR_CARD = dict(slug="r-parts-integrator", title="R-PARTS Integrator", category="Oprogramowanie", subtitle="Moduł R-PARTS Develop: katalogi dostawców, kartoteki Subiekt GT i własne powiązania produktów.", tags=["SQL Server", "PowerShell", "Integracje", "B2B"], kind="integrator", href="/projekty/r-parts-develop/#integrator")
 
 
 # 14.12.2026 — kolejny etap wdrożenia, bez zmieniania historycznego wpisu.
 ENTRIES.insert(0, {
     "slug": "r-parts-integrator-powiazania",
     "date": "2026-12-14",
-    "title": "RParts Integrator: od katalogu do powiązań produktów",
+    "title": "R-PARTS Integrator: od katalogu do powiązań produktów",
     "category": "Oprogramowanie",
     "project": "r-parts-develop",
     "summary": "Lokalny panel, odczyt magazynu własnego i ręczne mapowanie kartotek na alternatywne źródła zakupu.",
@@ -155,13 +155,13 @@ ENTRIES.insert(0, {
     ],
     "note": "Działające funkcje to import, lokalny przegląd danych i ręczne powiązania. Automatyczne zmiany cen, stanów ofert i czasu dostawy nie są jeszcze wdrożone. Publiczny opis nie ujawnia danych handlowych ani konfiguracji.",
     "project_anchor": "integrator",
-    "project_label": "Zobacz moduł RParts Integrator",
+    "project_label": "Zobacz moduł R-PARTS Integrator",
 })
 next(en for en in ENTRIES if en["slug"] == "r-parts-integrator")["update"] = {
     "date": "14.12.2026",
     "text": "lokalny panel i ręczne powiązania są już wdrożone. Kolejny etap opisuję w artykule: ",
     "slug": "r-parts-integrator-powiazania",
-    "title": "RParts Integrator: od katalogu do powiązań produktów",
+    "title": "R-PARTS Integrator: od katalogu do powiązań produktów",
 }
 
 

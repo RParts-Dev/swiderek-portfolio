@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="938" viewBox="0 0 760 938" role="img" aria-labelledby="title desc">
-  <title id="title">RParts Integrator – przepływ danych</title>
+  <title id="title">R-PARTS Integrator – przepływ danych</title>
   <desc id="desc">Katalogi hurtowni są importowane do niezależnej bazy SQL. Lokalny panel odczytuje kartoteki Subiekta GT oraz katalogi hurtowni i zapisuje ręczne powiązania we własnej bazie SQL. Planowana warstwa reguł handlowych ma sterować cenami, dostępnością i czasem wysyłki ofert Allegro i innych kanałów. Sello NX pozostaje odpowiedzialne za zamówienia.</desc>
   <defs>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#29404e" opacity=".33"/></pattern>
@@ -58,7 +58,7 @@
 
   <rect x="32" y="436" width="696" height="174" rx="13" fill="url(#core)" stroke="#6fe4c7" stroke-width="2"/>
   <text x="54" y="463" class="label teal">DZIAŁA LOKALNIE</text>
-  <text x="54" y="500" font-size="36" font-weight="750">RParts Integrator</text>
+  <text x="54" y="500" font-size="36" font-weight="750">R-PARTS Integrator</text>
   <text x="54" y="534" class="body">Katalogi · kartoteki · powiązania</text>
   <text x="54" y="563" class="body">Alternatywne źródła · priorytety</text>
   <text x="54" y="590" class="caption">Ręczny zapis powiązań do własnej bazy SQL</text>
