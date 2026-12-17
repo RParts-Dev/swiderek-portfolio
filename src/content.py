@@ -173,3 +173,37 @@ INTEGRATOR_FLOW_FIGURE = ("figure", (
 ))
 next(en for en in ENTRIES if en["slug"] == "r-parts-integrator-powiazania")["blocks"].insert(2, INTEGRATOR_FLOW_FIGURE)
 RPARTS["integrator"]["blocks"].insert(0, INTEGRATOR_FLOW_FIGURE)
+
+
+# Aktualizacja publiczna 18.12.2026 — wyłącznie ogólny zakres prac.
+PROJECTS[0]["subtitle"] = "Własny ekosystem automatyzacji sprzedaży, produkcji, integracji i e-commerce."
+PROJECTS[0]["description"] = "Własny ekosystem automatyzacji sprzedaży, magazynu i produkcji. Rozwijany na podstawie rzeczywistych potrzeb firmy R-PARTS, obejmuje integrator katalogów oraz sklep internetowy w fazie testów."
+PROJECTS[0]["tags"].append("WooCommerce")
+RPARTS["modules"].append((
+    "E-commerce i katalog części", "Testy / projektowanie", "WordPress, WooCommerce, PHP, CSS",
+    "Autorski motyw sklepu, testy podstawowej integracji z Sello NX oraz projekt katalogu części motocyklowych z wyszukiwaniem według pojazdu.",
+))
+RPARTS["timeline"][-1:] = [
+    ("17–18.12.2026", "Sklep testowy i katalog części", "Uruchomienie testowej wersji WooCommerce z autorskim motywem i weryfikacja podstawowej integracji. Rozpoczęcie projektowania katalogu części i dalsze testy integratora."),
+    ("Kolejny etap", "Dopracowanie rozwiązania", "Rozwój struktury katalogu, funkcji dla klientów biznesowych i obsługi urządzeń mobilnych, dalsza weryfikacja integracji."),
+]
+
+ENTRIES.insert(0, {
+    "slug": "r-parts-woocommerce-katalog",
+    "date": "2026-12-18",
+    "title": "R-PARTS Develop: sklep testowy i projekt katalogu części",
+    "category": "Oprogramowanie",
+    "project": "r-parts-develop",
+    "summary": "Autorski motyw WooCommerce, pierwsze udane testy integracji z Sello NX i projektowanie katalogu produktowego.",
+    "body": [],
+    "blocks": [
+        ("h2", "Nowy obszar projektu: e-commerce"),
+        ("p", "Uruchomiłem testową wersję sklepu opartego na WordPressie i WooCommerce. Przygotowałem autorski motyw oraz sprawdziłem podstawową wymianę danych z Sello NX. Pierwsze próby zakończyły się pomyślnie, choć sklep nie jest jeszcze gotowy do uruchomienia produkcyjnego."),
+        ("h2", "Katalog części i integrator"),
+        ("p", "Rozpocząłem projektowanie uporządkowanego katalogu części motocyklowych, z możliwością przyszłego wyszukiwania według symboli, numerów OEM oraz dopasowania do pojazdu. Równolegle trwają testy nowych funkcji R-PARTS Integrator."),
+        ("h2", "Dalszy rozwój"),
+        ("p", "Kolejne etapy to dopracowanie klasyfikacji produktów, funkcji dla klientów biznesowych, wyglądu na urządzeniach mobilnych i dalsza weryfikacja integracji."),
+    ],
+    "note": "Projekt pozostaje w fazie rozwoju i testów. Opis przedstawia ogólny zakres prac, nie dokumentację wdrożeniową.",
+    "project_label": "Zobacz projekt R-PARTS Develop",
+})
