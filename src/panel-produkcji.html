@@ -1,0 +1,130 @@
+<section class="detail-hero">
+  <div class="wrap">
+    <a class="breadcrumb" href="/projekty/">Projekty / Oprogramowanie</a>
+    <div class="detail-grid">
+      <div>
+        <span class="status">Działa · rozwijany</span>
+        <h1>Panel Produkcji</h1>
+        <p>Od zamówień do konkretnej listy zadań na warsztacie. Autorskie narzędzie do organizacji produkcji, montażu i kompletacji zestawów, współpracujące z istniejącymi systemami sprzedaży i gospodarki magazynowej.</p>
+        <div class="tags"><span class="tag">SQL Server</span><span class="tag">PowerShell</span><span class="tag">Google Apps Script</span><span class="tag">Produkcja</span></div>
+        <div class="actions"><a class="button primary" href="#jak-dziala">Jak działa panel</a><a class="button" href="#demontaz">Rozwój: odzysk składników</a></div>
+      </div>
+      <figure class="production-cover"><img src="/assets/panel-produkcji.svg" alt="Ilustracja panelu z zadaniami, terminami i ilościami do przygotowania" width="640" height="380"><figcaption class="art-caption">Ilustracja poglądowa — dane przykładowe.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="jak-dziala">
+  <div class="wrap">
+    <div class="heading"><div><span class="eyebrow">WDROŻONE</span><h2>Od liczby zamówień do pracy do wykonania</h2></div><p>Nie każde sprzedane opakowanie oznacza nowy montaż. Gotowe produkty mają pierwszeństwo.</p></div>
+    <div class="production-flow" aria-label="Przepływ danych w działającym Panelu Produkcji">
+      <article><span class="production-step">DANE WEJŚCIOWE</span><h3>Zamówienia i magazyn</h3><p>Aktywne zamówienia do realizacji oraz fizyczne ilości gotowych produktów.</p><div class="tags"><span class="tag">Subiekt GT</span><span class="tag">Sello NX</span></div></article>
+      <div class="production-arrow" aria-hidden="true">→</div>
+      <article><span class="production-step">OBLICZENIA</span><h3>Rzeczywiste braki</h3><p>Agregacja zapotrzebowania i odjęcie gotowych produktów. Wyodrębnienie tego, co należy zmontować lub wyprodukować.</p></article>
+      <div class="production-arrow" aria-hidden="true">→</div>
+      <article><span class="production-step">WYNIK</span><h3>Lista pracy</h3><p>Ilości do przygotowania uporządkowane według terminów; widok w przeglądarce przy stanowisku pracy.</p></article>
+    </div>
+    <div class="production-example">
+      <div class="production-calc" aria-label="Przykład obliczenia braków">
+        <div><span>Zamówiono</span><strong>12</strong></div><i aria-hidden="true">−</i><div><span>Gotowe na stanie</span><strong>8</strong></div><i aria-hidden="true">=</i><div class="production-result"><span>Do przygotowania</span><strong>4</strong></div>
+      </div>
+      <p class="art-caption">Dane ilustracyjne; uproszczone obliczenie dla jednej pozycji i jednego wspólnego zapotrzebowania.</p>
+    </div>
+    <div class="grid module-grid production-benefits">
+      <article class="module-card"><h3>Praca według zapotrzebowania</h3><p>Pracownik otrzymuje konkretną liczbę sztuk do przygotowania zamiast przeglądać każde zamówienie osobno.</p></article>
+      <article class="module-card"><h3>Terminy realizacji</h3><p>Zadania są grupowane według priorytetu wysyłki, co pomaga porządkować montaż i produkcję w ciągu dnia.</p></article>
+      <article class="module-card"><h3>Informacje o wysyłce</h3><p>Widok uzupełniają informacje o przesyłkach wymagających organizacji podjazdów kurierskich.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="heading"><div><span class="eyebrow">WIDOK OPERACYJNY</span><h2>Jedna lista zamiast analizy zamówień</h2></div><p>Odtworzony, uproszczony układ działającego panelu. Wszystkie dane w przykładzie są fikcyjne.</p></div>
+    <div class="production-dashboard">
+    <div class="production-mock">
+      <div class="production-mock-top"><strong>DO PRZYGOTOWANIA</strong><span>Produkcja i montaż</span></div>
+      <p>Aktualne zapotrzebowanie z zamówień</p>
+      <div class="production-table-scroll"><table>
+        <thead><tr><th>Produkt</th><th>Pilne</th><th>Kolejna wysyłka</th><th>Później</th><th>Suma</th></tr></thead>
+        <tbody>
+          <tr><th>Zestaw uszczelnień A</th><td><span class="production-urgent">2</span></td><td>1</td><td>1</td><td><strong>4</strong></td></tr>
+          <tr><th>Komplet łożysk B</th><td><span class="production-urgent">1</span></td><td>—</td><td>—</td><td><strong>1</strong></td></tr>
+          <tr><th>Uszczelka C · produkcja</th><td>—</td><td>3</td><td>1</td><td><strong>4</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="production-mock-bottom"><strong>Priorytet:</strong> najpierw brakujące produkty z najbliższym terminem realizacji.</div>
+    </div>
+    <aside class="production-mock production-couriers" aria-label="Przykładowy widok podjazdów kurierskich">
+      <div class="production-mock-top"><strong>PODJAZDY KURIERÓW</strong></div>
+      <p>Organizacja wysyłek</p>
+      <div class="production-courier-row"><strong>Kanał sprzedaży A</strong><span>Brak przesyłek wymagających podjazdu</span></div>
+      <div class="production-courier-row"><strong>Kanał sprzedaży B</strong><span>Przesyłki do obsłużenia</span></div>
+    </aside>
+    </div>
+    <p class="art-caption">Makieta na podstawie działającego modułu; nie przedstawia rzeczywistego stanu magazynowego ani danych klientów.</p>
+  </div>
+</section>
+<section class="section" id="demontaz">
+  <div class="wrap">
+    <div class="heading"><div><span class="eyebrow production-planned">PLANOWANE ROZSZERZENIE</span><h2>Problem wspólnych składników w zestawach</h2></div><p>Gotowy komplet to nie zawsze niedostępne części. Czasem można go bezpiecznie rozmontować i wykorzystać ponownie.</p></div>
+    <div class="production-problem">
+      <article class="module-card">
+        <h3>Dlaczego stan magazynowy nie wystarcza?</h3>
+        <p>W firmach sprzedających zestawy naprawcze, montażowe lub techniczne te same składniki często występują w kilku recepturach. Montaż na zapas sprawia, że fizycznie obecne części przestają być widoczne jako luźny towar.</p>
+        <p>Jeżeli jednocześnie pojawi się sprzedaż innego zestawu, proste obliczenie może wskazać brak, mimo że istnieje możliwość odzyskania składników.</p>
+      </article>
+      <article class="module-card">
+        <h3>Co chcę zmienić?</h3>
+        <p>Rozszerzyć wyliczenie o gotowe, niezarezerwowane komplety dopuszczone do demontażu. W pierwszej kolejności używać luźnych części, a gdy ich brakuje, wskazać możliwe do odzyskania składniki.</p>
+        <p>Plan demontażu ma być przekazany do Panelu Produkcji, zanim pracownik rozpocznie montaż zamówionego zestawu.</p>
+      </article>
+    </div>
+    <div class="production-recovery" aria-label="Przykładowy przepływ odzysku składników">
+      <h3>Przykład: dwa zestawy, wspólny składnik X</h3>
+      <p class="art-caption">Dane fikcyjne. Pozostałe wymagane części są dostępne, a demontaż zestawu A jest dopuszczony.</p>
+      <div class="production-stock-grid">
+        <article class="production-node">
+          <span class="production-step">GOTOWY ZESTAW A</span>
+          <strong>6 kompletów</strong><span>2 rezerwacje · 4 wolne</span>
+          <div class="production-kits" aria-label="Dwa komplety zarezerwowane i cztery wolne"><b class="locked">R</b><b class="locked">R</b><b>W</b><b>W</b><b>W</b><b>W</b></div>
+          <small>2 szt. X w każdym komplecie</small>
+        </article>
+        <article class="production-node">
+          <span class="production-step">LUŹNY SKŁADNIK X</span><strong>2 sztuki</strong>
+          <div class="production-rings" aria-hidden="true"><i></i><i></i></div>
+          <small>Wolny zapas fizyczny</small>
+        </article>
+        <article class="production-node">
+          <span class="production-step">ZAMÓWIENIE NA B</span><strong>2 komplety</strong>
+          <span>3 szt. X na komplet</span>
+          <small>Łączne zapotrzebowanie: 6 szt. X</small>
+        </article>
+      </div>
+      <div class="production-down" aria-hidden="true">↓</div>
+      <div class="production-calc production-recovery-calc"><div><span>Potrzeba X</span><strong>6</strong></div><i aria-hidden="true">−</i><div><span>Luźne X</span><strong>2</strong></div><i aria-hidden="true">=</i><div class="production-result" ><span>Brakuje X</span><strong>4</strong></div></div>
+      <div class="production-down" aria-hidden="true">↓</div>
+      <div class="production-action-grid">
+        <article class="production-node production-dismantle"><span class="production-step">DO DEMONTAŻU</span><strong>2 × zestaw A</strong><span>Odzysk 4 szt. X</span><small>Rezerwacje pozostają nienaruszone.</small></article>
+        <div class="production-arrow" aria-hidden="true">→</div>
+        <article class="production-node production-assemble"><span class="production-step">DO MONTAŻU</span><strong>2 × zestaw B</strong><span>2 luźne + 4 odzyskane X</span><small>Po demontażu i aktualizacji stanu.</small></article>
+      </div>
+      <div class="note">Po realizacji pozostają cztery gotowe zestawy A (dwa zarezerwowane i dwa wolne). Żaden zarezerwowany zestaw nie jest demontowany. Odzysk dotyczy tylko składników nadających się do ponownego użycia.</div>
+    </div>
+    <div class="grid module-grid production-benefits">
+      <article class="module-card"><h3>Wspólny zapas</h3><p>Współdzielone części są liczone tylko raz. Potencjał kilku ofert nie oznacza sumy dostępnych sztuk do jednoczesnej sprzedaży.</p></article>
+      <article class="module-card"><h3>Ochrona rezerwacji</h3><p>Zamówienia i zakazy demontażu mają pierwszeństwo. Ewentualne braki są sygnalizowane zamiast deklarowania nieosiągalnej dostępności.</p></article>
+      <article class="module-card"><h3>Kontrola wykonania</h3><p>Plan ma rozróżniać demontaż, montaż oraz braki. Ruch magazynowy następuje dopiero po fizycznym wykonaniu operacji i potwierdzeniu w systemie.</p></article>
+    </div>
+    <div class="note"><strong>Status:</strong> odzysk składników, wspólny algorytm dostępności i osobna lista demontażu są obecnie projektem rozwojowym. Nie są funkcją wdrożoną w działającym panelu.</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <h2>Znaczenie w innych firmach</h2>
+    <p>Problem nie jest charakterystyczny dla jednego rodzaju części. Dotyczy również zestawów serwisowych, kompletów montażowych, pakietów produktowych i małoseryjnej produkcji, w których różne produkty zużywają wspólny zapas.</p>
+    <p>Rozwiązanie łączy informację o zamówieniach, stanie gotowych produktów i recepturach. Celem jest sprawniejsza realizacja zamówień, mniej zbędnego montażu oraz bezpieczniejsze wykorzystanie posiadanych komponentów. To cele rozwojowe, nie wyniki pomiarów efektywności.</p>
+    <h2>Technologie i zakres projektu</h2>
+    <p>Subiekt GT i Sello NX dostarczają dane magazynowe i zamówienia. Warstwa SQL i skrypty PowerShell przeliczają zapotrzebowanie, a Google Apps Script udostępnia czytelny widok w przeglądarce. Projekt pozostaje częścią szerszego ekosystemu R-PARTS Develop.</p>
+    <p>W portfolio prezentuję architekturę funkcjonalną i fikcyjne przykłady, bez ujawniania kodu produkcyjnego, kartotek, receptur, stanów lub parametrów dostępu.</p>
+    <a class="button primary" href="/projekty/r-parts-develop/">R-PARTS Develop — pełny projekt</a>
+  </div>
+</section>
