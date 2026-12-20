@@ -29,3 +29,15 @@
 .production-courier-row{display:grid;gap:8px;font-size:.81rem;padding:14px 0;border-top:1px solid #d5dadf}
 .production-courier-row span{padding:10px;background:#e8ebee;border-radius:6px;color:#374850}
 @media(max-width:980px){.production-dashboard{grid-template-columns:1fr}}
+/* Actual dark production dashboard and responsive recovery system diagram. */
+.production-mock{background:#24282c;color:#e8ebee;border-color:#3a424a}
+.production-mock-top span{background:#353b41;color:#dce1e5}.production-mock p,.production-mock-bottom{color:#aab5bf}
+.production-mock :is(th,td){border-color:#3a4148}.production-mock thead{color:#aab5bf}
+.production-urgent{background:#58373e;color:#f5a9ae}.production-courier-row{border-color:#3a4148}.production-courier-row span{background:#353b41;color:#dce1e5}
+.production-mock-recovery{display:grid;gap:4px;margin:12px 0 17px;border:1px solid #78613e;background:#3c3225;color:#f5bd77;border-radius:8px;padding:12px;font-size:.86rem}
+.production-mock-recovery small{color:#e8c89f}
+.production-system{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:24px;align-items:start;margin:28px 0}
+.production-system-figure{margin:0;min-width:0}.production-system-figure .diagram-open{display:block;overflow:visible}.production-system-figure img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:auto}
+.production-system-copy{display:grid;gap:14px;min-width:0}.production-system-copy h3{margin:0}
+.production-system-copy h4{font-size:1.04rem;margin:0 0 8px;color:var(--accent)}
+@media(max-width:850px){.production-system{grid-template-columns:minmax(0,1fr)}.production-system-figure{width:100%;max-width:520px;justify-self:center}}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="742" viewBox="0 0 520 742" role="img" aria-labelledby="title description">
+  <title id="title">Odzysk składników — od magazynu do sprzedaży i produkcji</title>
+  <desc id="description">Subiekt GT i Sello NX dostarczają stany, receptury i zamówienia do Integratora. Integrator oblicza oddzielne potencjały ofert oraz jeden plan dla istniejących zamówień. Panel Produkcji przekazuje instrukcje pracownikowi, który ręcznie aktualizuje magazyn w Subiekcie GT.</desc>
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#30414b" opacity=".42"/></pattern>
+    <radialGradient id="background" cx=".5" cy=".35" r=".7"><stop stop-color="#203b45"/><stop offset="1" stop-color="#0b141c"/></radialGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#6fe4c7" stroke-width="1"/></marker>
+    <marker id="amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#f2bf75" stroke-width="1"/></marker>
+  </defs>
+  <rect width="520" height="742" rx="14" fill="url(#background)"/>
+  <rect width="520" height="742" rx="14" fill="url(#grid)"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e1eff0">
+    <text x="260" y="34" font-size="21" font-weight="700">Wspólny zapas składników</text>
+    <g fill="#13242f" stroke="#527582">
+      <rect x="28" y="56" width="220" height="110" rx="9"/>
+      <rect x="272" y="56" width="220" height="110" rx="9"/>
+    </g>
+    <g font-size="18" font-weight="700" fill="#6fe4c7"><text x="138" y="83">Subiekt GT</text><text x="382" y="83">Sello NX</text></g>
+    <g font-size="15" fill="#c6d9df"><text x="138" y="109">Stany i rezerwacje</text><text x="138" y="132">Receptury kompletów</text><text x="138" y="151">Fizyczne ilości</text><text x="382" y="109">Aktywne zamówienia</text><text x="382" y="132">Priorytety wysyłki</text></g>
+    <g stroke="#6fe4c7" stroke-width="2.4" fill="none"><path d="M138 166V185H382V166"/><path d="M260 185V201" marker-end="url(#arrow)"/></g>
+    <rect x="45" y="205" width="430" height="148" rx="10" fill="#173a38" stroke="#6fe4c7" stroke-width="1.5"/>
+    <text x="260" y="234" font-size="21" font-weight="700" fill="#a8f3e1">R-PARTS Integrator</text>
+    <g font-size="16"><text x="260" y="264">1. Uzgodnienie rezerwacji i zamówień</text><text x="260" y="288">2. Gotowe komplety, potem luźne części</text><text x="260" y="312">3. Odzysk z wolnych kompletów</text></g>
+    <text x="260" y="337" font-size="13" fill="#a6c5c6">Nowe poprawne receptury automatycznie</text>
+    <g stroke="#6fe4c7" stroke-width="2.4" fill="none" marker-end="url(#arrow)"><path d="M260 353V371H138V391"/><path d="M260 353V371H382V391"/></g>
+    <rect x="28" y="395" width="220" height="142" rx="9" fill="#13242f" stroke="#527582"/>
+    <rect x="272" y="395" width="220" height="142" rx="9" fill="#13242f" stroke="#527582"/>
+    <g font-size="17" font-weight="700" fill="#6fe4c7"><text x="138" y="422">SPRZEDAŻ</text><text x="382" y="422">PANEL PRODUKCJI</text></g>
+    <g font-size="16"><text x="138" y="450">Allegro i ERLI</text><text x="382" y="450">Rzeczywiste braki</text></g>
+    <g font-size="14" fill="#c6d9df"><text x="138" y="475">Potencjał każdej oferty</text><text x="138" y="497">Limity i aktualizacja</text><text x="138" y="518">stanów sprzedażowych</text><text x="382" y="475">Wskazanie demontażu</text><text x="382" y="497">Montaż pośredni</text><text x="382" y="518">i docelowy</text></g>
+    <path d="M382 537V559" stroke="#f2bf75" stroke-width="2.4" fill="none" marker-end="url(#amber)"/>
+    <rect x="45" y="565" width="430" height="112" rx="10" fill="#352b22" stroke="#c89b5e" stroke-width="1.5"/>
+    <text x="260" y="593" font-size="18" font-weight="700" fill="#f2bf75">Pracownik • Subiekt GT</text>
+    <g font-size="16"><text x="260" y="620">Fizyczny demontaż i montaż</text><text x="260" y="645">Ręczna aktualizacja stanu</text></g>
+    <path d="M45 615H13V105H24" stroke="#f2bf75" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#amber)"/>
+    <text x="260" y="712" font-size="14" fill="#a9c5cc">Kolejny odczyt uwzględnia rzeczywisty magazyn</text>
+  </g>
+</svg>

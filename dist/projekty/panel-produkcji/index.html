@@ -1,13 +1,13 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Autorski panel produkcji: od zamówień i stanów gotowych produktów do listy montażu oraz koncepcja odzysku składników z niezarezerwowanych kompletów."><meta name="theme-color" content="#0b1016"><title>Panel Produkcji — montaż, kompletacja i odzysk składników | swiderek.eu</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=bec7eb34b3f5"><script defer src="/assets/app.js"></script><link rel="stylesheet" href="/assets/panel-produkcji.css"></head><body><a class="skip" href="#main">Przejdź do treści</a><header class="header"><div class="wrap nav"><a class="brand" href="/">SWIDEREK<span>.EU</span><small>ENGINEERING &amp; DEVELOPMENT</small></a><button class="menu" aria-label="Menu nawigacji" aria-expanded="false" aria-controls="nav-links">Menu</button><nav class="links" id="nav-links" aria-label="Nawigacja"><a href="/" class="" >Start</a><a href="/projekty/" class="active" aria-current=page>Projekty</a><a href="/dziennik/" class="" >Dziennik rozwoju</a><a href="/o-mnie/" class="" >O mnie</a></nav></div></header><main id="main"><section class="detail-hero">
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Autorski panel produkcji: od zamówień i stanów gotowych produktów do listy montażu oraz wdrożony odzysk składników z niezarezerwowanych kompletów."><meta name="theme-color" content="#0b1016"><title>Panel Produkcji — montaż, kompletacja i odzysk składników | swiderek.eu</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=bec7eb34b3f5"><script defer src="/assets/app.js"></script><link rel="stylesheet" href="/assets/panel-produkcji.css?v=20261220"></head><body><a class="skip" href="#main">Przejdź do treści</a><header class="header"><div class="wrap nav"><a class="brand" href="/">SWIDEREK<span>.EU</span><small>ENGINEERING &amp; DEVELOPMENT</small></a><button class="menu" aria-label="Menu nawigacji" aria-expanded="false" aria-controls="nav-links">Menu</button><nav class="links" id="nav-links" aria-label="Nawigacja"><a href="/" class="" >Start</a><a href="/projekty/" class="active" aria-current=page>Projekty</a><a href="/dziennik/" class="" >Dziennik rozwoju</a><a href="/o-mnie/" class="" >O mnie</a></nav></div></header><main id="main"><section class="detail-hero">
   <div class="wrap">
     <a class="breadcrumb" href="/projekty/">Projekty / Oprogramowanie</a>
     <div class="detail-grid">
       <div>
         <span class="status">Działa · rozwijany</span>
         <h1>Panel Produkcji</h1>
-        <p>Od zamówień do konkretnej listy zadań na warsztacie. Autorskie narzędzie do organizacji produkcji, montażu i kompletacji zestawów, współpracujące z istniejącymi systemami sprzedaży i gospodarki magazynowej.</p>
+        <p>Od zamówień do konkretnej listy zadań na warsztacie. Autorski panel organizuje produkcję i montaż, a mechanizm odzysku składników pozwala wykorzystać części z gotowych, wolnych kompletów w innych zestawach.</p>
         <div class="tags"><span class="tag">SQL Server</span><span class="tag">PowerShell</span><span class="tag">Google Apps Script</span><span class="tag">Produkcja</span></div>
-        <div class="actions"><a class="button primary" href="#jak-dziala">Jak działa panel</a><a class="button" href="#demontaz">Rozwój: odzysk składników</a></div>
+        <div class="actions"><a class="button primary" href="#jak-dziala">Jak działa panel</a><a class="button" href="#demontaz">Odzysk składników</a></div>
       </div>
       <figure class="production-cover"><a class="diagram-open" href="/assets/panel-produkcji.svg" target="_blank" rel="noopener"><img src="/assets/panel-produkcji.svg" alt="Ilustracja panelu z zadaniami, terminami i ilościami do przygotowania" width="640" height="380"><span class="diagram-open-label">Powiększ schemat</span></a><figcaption class="art-caption">Ilustracja poglądowa — dane przykładowe.</figcaption></figure>
     </div>
@@ -43,6 +43,7 @@
     <div class="production-mock">
       <div class="production-mock-top"><strong>DO PRZYGOTOWANIA</strong><span>Produkcja i montaż</span></div>
       <p>Aktualne zapotrzebowanie z zamówień</p>
+      <div class="production-mock-recovery"><strong>DO DEMONTAŻU</strong><span>1 × zestaw D → Komplet łożysk B (pilne)</span><small>Sprawdź fizyczny stan i wykonaj operację w magazynie.</small></div>
       <div class="production-table-scroll"><table>
         <thead><tr><th>Produkt</th><th>Pilne</th><th>Kolejna wysyłka</th><th>Później</th><th>Suma</th></tr></thead>
         <tbody>
@@ -65,7 +66,7 @@
 </section>
 <section class="section" id="demontaz">
   <div class="wrap">
-    <div class="heading"><div><span class="eyebrow production-planned">PLANOWANE ROZSZERZENIE</span><h2>Problem wspólnych składników w zestawach</h2></div><p>Gotowy komplet to nie zawsze niedostępne części. Czasem można go bezpiecznie rozmontować i wykorzystać ponownie.</p></div>
+    <div class="heading"><div><span class="eyebrow">WDROŻONE · 20.12.2026</span><h2>Problem wspólnych składników w zestawach</h2></div><p>Gotowy komplet to nie zawsze niedostępne części. Czasem można go bezpiecznie rozmontować i wykorzystać ponownie.</p></div>
     <div class="production-problem">
       <article class="module-card">
         <h3>Dlaczego stan magazynowy nie wystarcza?</h3>
@@ -73,10 +74,23 @@
         <p>Jeżeli jednocześnie pojawi się sprzedaż innego zestawu, proste obliczenie może wskazać brak, mimo że istnieje możliwość odzyskania składników.</p>
       </article>
       <article class="module-card">
-        <h3>Co chcę zmienić?</h3>
-        <p>Rozszerzyć wyliczenie o gotowe, niezarezerwowane komplety dopuszczone do demontażu. W pierwszej kolejności używać luźnych części, a gdy ich brakuje, wskazać możliwe do odzyskania składniki.</p>
-        <p>Plan demontażu ma być przekazany do Panelu Produkcji, zanim pracownik rozpocznie montaż zamówionego zestawu.</p>
+        <h3>Jak rozwiązano ten problem?</h3>
+        <p>Mechanizm uwzględnia gotowe, niezarezerwowane komplety. Najpierw wykorzystuje gotowe produkty i luźne części. Gdy ich brakuje, oblicza możliwy odzysk z innych zestawów.</p>
+        <p>Wynik trafia równolegle do synchronizacji ofert oraz do Panelu Produkcji. Pracownik otrzymuje konkretną instrukcję demontażu przed montażem zamówionego zestawu.</p>
       </article>
+    </div>
+    <div class="production-system">
+      <figure class="production-system-figure">
+        <a class="diagram-open" href="/assets/odzysk-skladnikow.svg" target="_blank" rel="noopener">
+          <img src="/assets/odzysk-skladnikow.svg" alt="Schemat: Subiekt GT i Sello NX przekazują dane do Integratora, który wylicza dostępność dla Allegro i ERLI oraz plan demontażu i montażu dla Panelu Produkcji. Pracownik aktualizuje magazyn ręcznie." width="520" height="742" loading="lazy"><span class="diagram-open-label">Powiększ schemat</span></a>
+        <figcaption class="art-caption">Przepływ danych i czynności fizycznych; linia przerywana oznacza ręczne wykonanie i aktualizację stanu.</figcaption>
+      </figure>
+      <div class="production-system-copy">
+        <h3>Dwa wyniki z jednego magazynu</h3>
+        <article class="module-card"><h4>Dostępność sprzedażowa</h4><p>Gotowe komplety, luźne części oraz zapas możliwy do odzyskania tworzą potencjał pojedynczego produktu. Nadal obowiązują limity ofert.</p></article>
+        <article class="module-card"><h4>Plan dla zamówień</h4><p>Rzeczywiste zamówienia konkurujące o wspólne części są rozliczane łącznie. System chroni rezerwacje i proponuje demontaż tylko wtedy, gdy jest potrzebny do realizacji zamówienia.</p></article>
+        <article class="module-card"><h4>Kontrola wykonania</h4><p>Algorytm obsługuje receptury zagnieżdżone. Pracownik sprawdza fizyczną przydatność części, wykonuje czynności w standardowym systemie magazynowym i aktualizuje stan. Kolejny odczyt usuwa nieaktualną instrukcję.</p></article>
+      </div>
     </div>
     <div class="production-recovery" aria-label="Przykładowy przepływ odzysku składników">
       <h3>Przykład: dwa zestawy, wspólny składnik X</h3>
@@ -110,20 +124,20 @@
       <div class="note">Po realizacji pozostają cztery gotowe zestawy A (dwa zarezerwowane i dwa wolne). Żaden zarezerwowany zestaw nie jest demontowany. Odzysk dotyczy tylko składników nadających się do ponownego użycia.</div>
     </div>
     <div class="grid module-grid production-benefits">
-      <article class="module-card"><h3>Wspólny zapas</h3><p>Współdzielone części są liczone tylko raz. Potencjał kilku ofert nie oznacza sumy dostępnych sztuk do jednoczesnej sprzedaży.</p></article>
-      <article class="module-card"><h3>Ochrona rezerwacji</h3><p>Zamówienia i zakazy demontażu mają pierwszeństwo. Ewentualne braki są sygnalizowane zamiast deklarowania nieosiągalnej dostępności.</p></article>
-      <article class="module-card"><h3>Kontrola wykonania</h3><p>Plan ma rozróżniać demontaż, montaż oraz braki. Ruch magazynowy następuje dopiero po fizycznym wykonaniu operacji i potwierdzeniu w systemie.</p></article>
+      <article class="module-card"><h3>Wspólny zapas</h3><p>W istniejących zamówieniach wspólny zapas jest rozliczany tylko raz. Każda oferta ma własny potencjał montażu; nie jest to gwarancja jednoczesnej sprzedaży wszystkich maksymalnych ilości.</p></article>
+      <article class="module-card"><h3>Ochrona rezerwacji</h3><p>Istniejące zamówienia i rezerwacje mają pierwszeństwo. Niespójne dane lub niepełny plan wstrzymują odpowiednią aktualizację zamiast automatycznie zerować dostępność.</p></article>
+      <article class="module-card"><h3>Kontrola wykonania</h3><p>Panel rozróżnia demontaż oraz montaż pośredni; końcowy produkt pozostaje na liście do przygotowania aż do zmontowania. Magazyn jest aktualizowany przez pracownika w Subiekcie GT.</p></article>
     </div>
-    <div class="note"><strong>Status:</strong> odzysk składników, wspólny algorytm dostępności i osobna lista demontażu są obecnie projektem rozwojowym. Nie są funkcją wdrożoną w działającym panelu.</div>
+    <div class="note"><strong>Wdrożenie produkcyjne:</strong> mechanizm został zweryfikowany w pilotażu, a następnie objął pełny katalog poprawnych receptur. Aktualizuje dostępność w dwóch kontach Allegro oraz w ERLI. Nowy poprawnie zdefiniowany komplet jest kwalifikowany automatycznie, bez ręcznego dodawania go do listy. Nieprawidłowe receptury są pomijane.</div>
   </div>
 </section>
 <section class="section">
   <div class="wrap prose">
     <h2>Znaczenie w innych firmach</h2>
     <p>Problem nie jest charakterystyczny dla jednego rodzaju części. Dotyczy również zestawów serwisowych, kompletów montażowych, pakietów produktowych i małoseryjnej produkcji, w których różne produkty zużywają wspólny zapas.</p>
-    <p>Rozwiązanie łączy informację o zamówieniach, stanie gotowych produktów i recepturach. Celem jest sprawniejsza realizacja zamówień, mniej zbędnego montażu oraz bezpieczniejsze wykorzystanie posiadanych komponentów. To cele rozwojowe, nie wyniki pomiarów efektywności.</p>
+    <p>Rozwiązanie łączy informację o zamówieniach, stanie gotowych produktów i recepturach. Celem jest sprawniejsza realizacja zamówień, mniej zbędnego montażu oraz bezpieczniejsze wykorzystanie posiadanych komponentów. Są to oczekiwane korzyści; nie mierzono jeszcze ich wpływu na czas pracy ani sprzedaż.</p>
     <h2>Technologie i zakres projektu</h2>
-    <p>Subiekt GT i Sello NX dostarczają dane magazynowe i zamówienia. Warstwa SQL i skrypty PowerShell przeliczają zapotrzebowanie, a Google Apps Script udostępnia czytelny widok w przeglądarce. Projekt pozostaje częścią szerszego ekosystemu R-PARTS Develop.</p>
+    <p>Subiekt GT i Sello NX dostarczają dane magazynowe i zamówienia. Warstwa SQL, JavaScript i PowerShell przelicza zapotrzebowanie i dostępność ofert, a Google Apps Script udostępnia czytelny widok w przeglądarce. Projekt pozostaje częścią szerszego ekosystemu R-PARTS Develop.</p>
     <p>W portfolio prezentuję architekturę funkcjonalną i fikcyjne przykłady, bez ujawniania kodu produkcyjnego, kartotek, receptur, stanów lub parametrów dostępu.</p>
     <a class="button primary" href="/projekty/r-parts-develop/">R-PARTS Develop — pełny projekt</a>
   </div>
