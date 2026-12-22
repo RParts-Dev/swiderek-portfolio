@@ -181,7 +181,7 @@ PROJECTS[0]["description"] = "Własny ekosystem automatyzacji sprzedaży, magazy
 PROJECTS[0]["tags"].append("WooCommerce")
 RPARTS["modules"].append((
     "E-commerce i katalog części", "Testy / projektowanie", "WordPress, WooCommerce, PHP, CSS",
-    "Autorski motyw sklepu, testy podstawowej integracji z Sello NX oraz projekt katalogu części motocyklowych z wyszukiwaniem według pojazdu.",
+    "Katalog wariantów motocykli ze zdjęciami i przypisaniem części do konkretnych roczników. Eksport zastosowań do pliku oraz testy WooCommerce i Sello NX.",
 ))
 RPARTS["timeline"][-1:] = [
     ("17–18.12.2026", "Sklep testowy i katalog części", "Uruchomienie testowej wersji WooCommerce z autorskim motywem i weryfikacja podstawowej integracji. Rozpoczęcie projektowania katalogu części i dalsze testy integratora."),
@@ -206,4 +206,78 @@ ENTRIES.insert(0, {
     ],
     "note": "Projekt pozostaje w fazie rozwoju i testów. Opis przedstawia ogólny zakres prac, nie dokumentację wdrożeniową.",
     "project_label": "Zobacz projekt R-PARTS Develop",
+})
+
+ENTRIES.insert(0, {
+  "slug": "r-parts-katalog-roczniki",
+  "date": "2026-12-22",
+  "title": "Yamaha XT 600 Z Ténéré: jeden model, dwie karty w katalogu",
+  "category": "Oprogramowanie",
+  "project": "r-parts-develop",
+  "summary": "Jak przeniosłem kilka lat pracy z arkusza do Integratora i rozdzieliłem zastosowania części między wersje 1VJ i 3AJ.",
+  "body": [],
+  "blocks": [
+    [
+      "p",
+      "W arkuszu miałem jeden wiersz dla Yamahy XT 600 Z Ténéré z lat 1986–1990. Gdy szukam części do konkretnego motocykla, potrzebuję dokładniejszej odpowiedzi. Co pasuje do mojego egzemplarza z 1986 roku, a co do tego z 1990?"
+    ],
+    [
+      "h2",
+      "Kopiuję kartę i poprawiam tylko różnice"
+    ],
+    [
+      "p",
+      "W Integratorze zduplikowałem kartę motocykla razem z częściami i wcześniejszymi ustaleniami. W kopii zostawiłem wariant 1VJ, a w oryginale 3AJ. Każdy wariant ma teraz własne zdjęcie lub miejsce na nie i niezależną listę części."
+    ],
+    [
+      "ul",
+      [
+        [
+          [
+            True,
+            "1VJ · 1986–1987"
+          ],
+          [
+            False,
+            " — ten wariant widzę po wybraniu rocznika 1987."
+          ]
+        ],
+        [
+          [
+            True,
+            "3AJ · 1988–1990"
+          ],
+          [
+            False,
+            " — ten wariant widzę po wybraniu rocznika 1989."
+          ]
+        ]
+      ]
+    ],
+    [
+      "p",
+      "Sprawdziłem to w obie strony: zmiana przypisania części w jednej karcie nie wpływa na drugą. Jeśli część zmienia się tylko w jednym roku, zaznaczam ten rok przy pozycji, bez tworzenia kolejnej karty motocykla."
+    ],
+    [
+      "h2",
+      "Puste pole i „Nie występuje” znaczą co innego"
+    ],
+    [
+      "p",
+      "Przy pozycji dotyczącej łożyska w 3AJ zanotowałem, że zamiast klasycznego łożyska jest tam pojedyncza kulka. Puste pole sugerowałoby, że jeszcze tego nie sprawdziłem. Dlatego w wersji 0.10.1 wybieram „Nie występuje” i zaznaczam roczniki. Nie muszę zakładać kartoteki nieistniejącej części ani wpisywać uzasadnienia. Uwagę o kulce mogę zachować na przyszłość."
+    ],
+    [
+      "h2",
+      "Co trafi do sklepu?"
+    ],
+    [
+      "p",
+      "Nie chciałem ponownie zatwierdzać każdego wpisu z katalogu, który prowadzę od lat. Integrator przyjął jednoznaczne powiązania z arkusza. Ręczne korekty mają pierwszeństwo dla wybranej pozycji i rocznika."
+    ],
+    [
+      "p",
+      "W próbnym eksporcie 366 produktów dało 8 678 powiązań z rocznikami w 320 wariantach motocykli. Jeden produkt może więc pojawić się w wynikach dla wielu motocykli bez powielania jego karty. Następny krok to podłączenie filtra pojazdu w testowym WooCommerce."
+    ]
+  ],
+  "project_label": "Zobacz projekt R-PARTS Develop"
 })
