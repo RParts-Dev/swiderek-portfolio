@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="650" viewBox="0 0 560 650" role="img" aria-labelledby="title desc">
+<title id="title">Ścieżka zamówienia – testy i dalsza realizacja</title><desc id="desc">Koszyk, wybór dostawy i płatności, zamówienie WooCommerce, testowane e-maile i dalsza weryfikacja realizacji.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2b38" stroke-width="1"/></pattern>
+<marker id="arrow-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#6fe4c7"/></marker>
+<marker id="arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#7daeff"/></marker>
+<marker id="arrow-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#efc078"/></marker>
+</defs>
+<rect x="1" y="1" width="558" height="648" rx="15" fill="#0b131d" stroke="#34505d" stroke-width="2"/><rect x="2" y="2" width="556" height="646" rx="14" fill="url(#grid)" opacity=".55"/>
+<text x="28" y="34" text-anchor="start" fill="#a9bdca" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="650">ŚCIEŻKA ZAKUPOWA</text>
+<rect x="62" y="54" width="436" height="62" rx="10" fill="#15212e" stroke="#6fe4c7" stroke-width="1.5"/><rect x="72" y="66" width="3" height="38" rx="1.5" fill="#6fe4c7"/><text x="280.0" y="91.5" text-anchor="middle" fill="#ebf3f6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Koszyk</text>
+<path d="M280 116V144" fill="none" stroke="#6fe4c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="24" y="148" width="512" height="170" rx="11" fill="#15212e" stroke="#7daeff" stroke-width="1.5"/>
+<text x="280" y="175" text-anchor="middle" fill="#ebf3f6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700">Checkout – skonfigurowano</text>
+<path d="M280 191V299" stroke="#34505d" stroke-width="1"/>
+<text x="148" y="211" text-anchor="middle" fill="#7daeff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Dostawa</text>
+<text x="148" y="239" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="500">Paczkomat</text>
+<text x="148" y="261" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="500">Kurier</text>
+<text x="148" y="283" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="500">Odbiór osobisty</text>
+<text x="412" y="211" text-anchor="middle" fill="#7daeff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Płatność</text>
+<text x="412" y="239" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="500">Przelew</text>
+<text x="412" y="261" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="500">Pobranie</text>
+<text x="412" y="283" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="500">wg metody dostawy</text>
+<path d="M280 318V345" fill="none" stroke="#6fe4c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="62" y="350" width="436" height="84" rx="10" fill="#15212e" stroke="#6fe4c7" stroke-width="1.5"/><rect x="72" y="362" width="3" height="60" rx="1.5" fill="#6fe4c7"/><text x="280.0" y="388.0" text-anchor="middle" fill="#ebf3f6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Zamówienie WooCommerce</text><text x="280.0" y="410.0" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="500">Próba z punktem odbioru</text>
+<path d="M280 434V459H148V482" fill="none" stroke="#6fe4c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<path d="M280 459H412V482" fill="none" stroke="#efc078" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#arrow-amber)"/>
+<rect x="24" y="486" width="248" height="102" rx="10" fill="#15212e" stroke="#6fe4c7" stroke-width="1.5"/><rect x="34" y="498" width="3" height="78" rx="1.5" fill="#6fe4c7"/><text x="148.0" y="522.5" text-anchor="middle" fill="#ebf3f6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">E-mail SMTP</text><text x="148.0" y="544.5" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="500">Sklep i klient</text><text x="148.0" y="565.5" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="500">Doręczanie sprawdzone</text>
+<rect x="288" y="486" width="248" height="102" rx="10" fill="#15212e" stroke="#efc078" stroke-width="1.5" stroke-dasharray="7 5"/><rect x="298" y="498" width="3" height="78" rx="1.5" fill="#efc078"/><text x="412.0" y="522.5" text-anchor="middle" fill="#ebf3f6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Realizacja</text><text x="412.0" y="544.5" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="500">Nadanie i pełny obieg</text><text x="412.0" y="565.5" text-anchor="middle" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="500">Dalsze testy</text>
+<path d="M28 615H52" fill="none" stroke="#6fe4c7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="620" text-anchor="start" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="500">Test / konfiguracja</text>
+<path d="M306 615H330" fill="none" stroke="#efc078" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="341" y="620" text-anchor="start" fill="#a9bdca" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="500">Do weryfikacji</text>
+</svg>

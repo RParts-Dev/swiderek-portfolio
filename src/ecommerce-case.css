@@ -1,0 +1,28 @@
+/* Scoped styles for the public e-commerce case study. */
+.commerce-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,70px);align-items:end;max-width:1120px}
+.commerce-intro h1{font-size:clamp(2.6rem,5vw,4.7rem);margin:14px 0 18px;max-width:800px}
+.commerce-intro p{max-width:660px}
+.commerce-intro .tags{margin-top:22px}
+.commerce-progress{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:22px;align-self:stretch}
+.commerce-progress h2{font-size:1.35rem;letter-spacing:-.02em}
+.commerce-progress ul{margin:12px 0 0;padding:0;list-style:none}
+.commerce-progress li{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.commerce-progress li:last-child{padding-bottom:0}
+.commerce-progress .state{font-size:.77rem;letter-spacing:.04em;font-family:ui-monospace,Consolas,monospace}
+.commerce-progress .tested{color:var(--accent)}
+.commerce-progress .pending{color:#efc078}
+.commerce-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,80px);max-width:1120px;margin:auto}
+.commerce-chapter.reverse .chapter-copy{grid-column:2;grid-row:1}
+.commerce-chapter.reverse .commerce-figure{grid-column:1;grid-row:1}
+.chapter-copy h2{margin:10px 0 20px;font-size:clamp(2rem,4vw,3rem)}
+.chapter-copy p+p{margin-top:16px}
+.chapter-note{border-left:3px solid var(--accent);padding:13px 15px;margin-top:24px;background:var(--panel);color:var(--muted);font-size:.95rem}
+.chapter-note strong{color:var(--ink)}
+.commerce-figure{margin:0;min-width:0}
+.commerce-figure img{display:block;width:100%;height:auto;border-radius:10px}
+.commerce-figure figcaption{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.commerce-outro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:end;max-width:1120px}
+.commerce-outro h2{margin:10px 0 18px}
+.commerce-disclaimer{margin-top:20px;font-size:.86rem}
+.commerce-outro .actions{justify-content:flex-end;margin-top:0}
+@media(max-width:800px){.commerce-intro,.commerce-chapter,.commerce-outro{grid-template-columns:minmax(0,1fr);gap:24px}.commerce-chapter.reverse .chapter-copy,.commerce-chapter.reverse .commerce-figure{grid-column:auto;grid-row:auto}.commerce-figure{max-width:560px;width:100%;margin:auto}.commerce-outro .actions{justify-content:flex-start}}

@@ -12,6 +12,8 @@ Polskojęzyczne statyczne portfolio techniczne Artura Świderka. Nie wymaga serw
 Python 3 (bez bibliotek zewnętrznych):
 ```sh
 python3 src/build.py
+python3 src/build_panel_produkcji.py
+python3 src/build_ecommerce.py
 python3 -m http.server 8000 --directory dist
 ```
 Otwórz http://localhost:8000. Po edycji treści ponownie uruchom generator.
@@ -24,3 +26,5 @@ Otwórz http://localhost:8000. Po edycji treści ponownie uruchom generator.
 5. Weryfikuj domenę i certyfikat TLS przed ogłoszeniem publikacji.
 
 Treści są opracowane jako pierwsza wersja redakcyjna. Ilustracje SVG przedstawiają wyłącznie schematy poglądowe, nie rzeczywiste zdjęcia, schematy wykonawcze ani zrzuty firmowych systemów. Przed publikacją publiczną sprawdź treści i uzupełnij ewentualny kontakt. Nie publikuj danych klientów, kodu produkcyjnego, konfiguracji, adresów wewnętrznych ani danych dostępowych.
+
+Studium przypadku e-commerce z 24.12.2026: treść w `src/ecommerce-case.html`, style i trzy schematy w `src/ecommerce-*`. Uruchom `python3 src/build_ecommerce.py` po generatorze głównym i pozostałych generatorach dodatków. Generator aktualizuje tylko nowy wpis, odpowiednie odsyłacze oraz moduł e-commerce; nie regeneruje pozostałych artykułów. Ponieważ część starszych stron w dist była aktualizowana osobno, przed pełnym przebudowaniem porównaj zmiany z aktualną wersją dist.
