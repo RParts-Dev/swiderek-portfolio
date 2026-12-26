@@ -1,0 +1,81 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Co się dzieje, gdy z magazynu znika ostatni zestaw łożysk? Sprawdź na symulatorze."><meta name="theme-color" content="#0b1016"><title>Jeden magazyn, trzy kanały sprzedaży | swiderek.eu</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=bec7eb34b3f5"><script defer src="/assets/app.js"></script><style>
+#flow{max-width:1000px;margin:auto;padding:42px 24px 70px;--mint:#6fe4c7;--sky:#91baff;--amber:#ffc779}
+#flow h1{font-size:clamp(34px,5vw,57px);margin:14px 0}
+#flow h2{font-size:clamp(26px,4vw,36px);margin:10px 0 18px}
+#flow p{color:#c1cfdd;max-width:70ch;line-height:1.55}
+#flow small,.mono{font:600 12px/1.5 monospace;letter-spacing:1px;color:var(--mint);text-transform:uppercase}
+#flow section{margin-top:42px}
+#flow .board{background:radial-gradient(#253340 0.8px,transparent 1px) 0 0/17px 17px,#101a25;border:1px solid #2a4052;border-radius:20px;padding:26px;margin:22px 0 14px;text-align:center}
+#flow .unit{display:flex;align-items:center;justify-content:center;gap:16px}
+#flow .bearing{width:98px}
+#flow .unit div{text-align:left}
+#flow .unit strong{font-size:23px;display:block;letter-spacing:-.6px}
+#flow .wire{display:block;width:100%;height:62px;color:var(--mint)}
+#flow .ports{display:grid;grid-template-columns:repeat(3,1fr)}
+#flow .port{background:#101820;border:1px solid #385267;border-radius:12px;margin:0 6%;padding:14px 0;font-weight:650;font-size:clamp(13px,2vw,19px)}
+#flow .port b{display:block;font:700 33px/1.3 monospace;color:var(--mint)}
+#flow .port:last-child{border-style:dashed}
+#flow .port:last-child small{color:var(--amber)}
+#flow .empty b,#flow .empty .wire{color:var(--amber)}
+#flow .controls{display:flex;gap:8px;justify-content:center;margin:24px auto 12px}
+#flow button{background:var(--mint);color:#08241f;border:1px solid var(--mint);font:inherit;font-weight:700;cursor:pointer;border-radius:9px;padding:10px 20px}
+#flow button+button{background:#132231;color:#e0eaf4;border-color:#466278}
+#flow button:disabled{opacity:.55;cursor:default}
+#flow #result{margin:auto;font-size:15px}
+#flow .steps{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#flow .steps div{flex:1}
+#flow .steps svg{width:105px;display:block;margin:0 auto 15px;color:var(--sky)}
+#flow .steps strong{display:block;font-size:20px}
+#flow .steps i{font:30px monospace;color:var(--mint)}
+#flow .stats{display:flex;justify-content:space-around;gap:16px;padding:20px 0;border-block:1px solid #364756;text-align:center;color:#b8c6d5}
+#flow .stats b{font-size:clamp(27px,4vw,45px);display:block;line-height:1.2;color:var(--mint)}
+#flow details{padding:14px 0;color:#bbcbd9}
+#flow summary{cursor:pointer;color:var(--sky)}
+@media(max-width:620px){#flow{padding:26px 14px 48px}#flow .board{padding:20px 6px}#flow .port{margin:0 2px;font-size:12px}#flow small{font-size:10px;letter-spacing:0}#flow .bearing{width:74px}#flow .unit strong{font-size:18px}#flow .unit{gap:9px}#flow .controls{font-size:14px}#flow button{padding:10px}#flow .steps{flex-direction:column}#flow .steps i{transform:rotate(90deg)}#flow .stats{font-size:13px;gap:5px}#flow .steps svg{width:76px;margin-bottom:4px}#flow #result{padding:0 9px}}
+</style></head><body><a class="skip" href="#main">Przejdź do treści</a><header class="header"><div class="wrap nav"><a class="brand" href="/">SWIDEREK<span>.EU</span><small>ENGINEERING &amp; DEVELOPMENT</small></a><button class="menu" aria-label="Menu nawigacji" aria-expanded="false" aria-controls="nav-links">Menu</button><nav class="links" id="nav-links" aria-label="Nawigacja"><a href="/" class="active" aria-current=page>Start</a><a href="/projekty/" class="" >Projekty</a><a href="/dziennik/" class="" >Dziennik rozwoju</a><a href="/o-mnie/" class="" >O mnie</a></nav></div></header>
+<main id="main"><article id="flow">
+<a class="mono" href="/projekty/r-parts-develop/">← R-Parts Develop</a>　<small>26.12.2026</small>
+<h1>Jeden magazyn, trzy kanały</h1>
+<p>Na półce został jeden zestaw łożysk. Klient kupuje go na Allegro. Co zobaczą inni po synchronizacji?</p>
+<div class="board" id="demo">
+<div class="unit">
+<svg class="bearing" viewBox="-54 -54 108 108" aria-hidden="true">
+<defs><linearGradient id="steel" x2="1" y2="1"><stop stop-color="#f2ffff"/><stop offset=".5" stop-color="#7799ac"/><stop offset="1" stop-color="#d1efff"/></linearGradient><radialGradient id="ball" cx=".3" cy=".2" r=".8"><stop stop-color="white"/><stop offset=".6" stop-color="#95b5ce"/><stop offset="1" stop-color="#355575"/></radialGradient><circle id="roller" cx="0" cy="-33" r="9" fill="url(#ball)"/></defs>
+<circle r="50" fill="#101821" stroke="#6fe4c7"/><g stroke="url(#steel)" stroke-width="7" fill="none"><circle r="46"/><circle r="20"/></g>
+<g><use href="#roller"/><use href="#roller" transform="rotate(36)"/><use href="#roller" transform="rotate(72)"/><use href="#roller" transform="rotate(108)"/><use href="#roller" transform="rotate(144)"/><use href="#roller" transform="rotate(180)"/><use href="#roller" transform="rotate(216)"/><use href="#roller" transform="rotate(252)"/><use href="#roller" transform="rotate(288)"/><use href="#roller" transform="rotate(324)"/></g></svg>
+<div><small>Subiekt GT • symulacja</small><strong>Dostępne <b>1</b> z 1</strong><span id="res">Bez rezerwacji</span></div></div>
+<svg class="wire" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M300 4V56M100 56V36Q100 26 110 26H490Q500 26 500 36V56" stroke="currentColor" stroke-width="2" fill="none"/><path d="M95 50l5 8 5-8M295 50l5 8 5-8M495 50l5 8 5-8" fill="currentColor"/></svg>
+<div class="ports"><div class="port">Allegro<b>1</b><small>szt.</small></div><div class="port">ERLI<b>1</b><small>szt.</small></div><div class="port">WooCommerce<b>1</b><small>sklep testowy</small></div></div>
+<div class="controls"><button id="sell">Sprzedaj na Allegro</button><button id="reset">Od nowa</button></div>
+<p id="result" aria-live="polite">Trzy oferty korzystają z tego samego zestawu.</p>
+</div>
+<details><summary>Jak działa rezerwacja?</summary>Sello NX pobiera zamówienie. Po rezerwacji w Subiekcie GT skrypty przeliczają dostępność. Kanały aktualizują się w osobnych cyklach. Symulacja pokazuje wynik po ich zakończeniu.</details>
+<section><small>Import do WooCommerce</small><h2>Trzy oferty, jedna część</h2>
+<p>Ten sam zestaw pasuje do kilku motocykli. Łączę oferty po kodzie SKU, a zgodne modele trafiają na jedną kartę.</p>
+<div class="board steps">
+<div><svg viewBox="0 0 110 86" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="7" y="6" width="96" height="19" rx="4"/><rect x="7" y="34" width="96" height="19" rx="4"/><rect x="7" y="62" width="96" height="19" rx="4"/><path d="M32 16H88M32 44H70M32 72H79"/><path stroke="#6fe4c7" stroke-width="7" d="M16 16h7M16 44h7M16 72h7"/></svg><strong>Oferty Allegro</strong>TT 600 E · S · R</div>
+<i aria-hidden="true">→</i>
+<div><svg viewBox="0 0 110 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 10h92v66H9zM18 20v33m4-33v33m14-33v33m5-33v33m10-33v33m14-33v33m8-33v33m8-33v33m11-33v33"/><path stroke-width="5" d="M29 20v33m29-33v33m29-33v33"/><path stroke="#6fe4c7" d="M31 64h48"/></svg><strong>Wspólny SKU</strong>01819</div>
+<i aria-hidden="true">→</i>
+<div><svg viewBox="0 0 110 86" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="98" height="74" rx="5"/><path d="M6 19H104M14 13h4m4 0h4M61 35h34M61 43h25M61 51h29"/><circle cx="33" cy="49" r="18"/><circle cx="33" cy="49" r="8"/><path stroke="#6fe4c7" stroke-width="6" d="M61 65h33"/></svg><strong>Jedna karta</strong>LP-002-JP</div>
+</div>
+<small>Sklep testowy • 26.12.2026</small>
+<div class="stats"><div><b>705</b>szkiców</div><div><b>1 795</b>pozycji w galeriach</div><div><b>548</b>własnych rysunków</div></div>
+<details><summary>Co z niezgodnymi danymi?</summary>Jeśli oferty podają sprzeczne roczniki, importer zatrzymuje produkt do sprawdzenia. Publikację zatwierdzam osobno.</details>
+<a class="button" href="/dziennik/r-parts-woocommerce-import/">Jak wyglądał pierwszy import →</a></section>
+</article></main>
+<script>
+(()=>{
+const box=document.querySelector('#demo'),sell=box.querySelector('#sell');
+function show(sold){
+box.classList.toggle('empty',sold);
+box.querySelectorAll('b').forEach(el=>el.textContent=sold?'0':'1');
+box.querySelector('#res').textContent=sold?'1 zestaw zarezerwowany':'Bez rezerwacji';
+box.querySelector('#result').textContent=sold?'Po rezerwacji i synchronizacji żaden kanał nie oferuje już zestawu.':'Trzy oferty korzystają z tego samego zestawu.';
+sell.disabled=sold;
+}
+sell.onclick=()=>show(true);
+box.querySelector('#reset').onclick=()=>show(false);
+})();
+</script>
+<footer class="footer"><div class="wrap"><a class="brand" href="/">SWIDEREK<span>.EU</span></a><p>© 2026 Artur Świderek · Engineering &amp; Development</p><p><a href="/o-mnie/">O autorze</a> · <a href="/dziennik/">Dziennik</a></p></div></footer></body></html>
