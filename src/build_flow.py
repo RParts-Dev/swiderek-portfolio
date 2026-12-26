@@ -31,3 +31,4 @@ oiler.parent.mkdir(parents=True, exist_ok=True)
 oiler.write_bytes(Path(__file__).with_name('olejarka.html').read_bytes())
 
 (dist/'assets/olejarka-ble.svg').write_bytes(Path(__file__).with_name('olejarka-ble.svg').read_bytes())
+(dist/'assets/olejarka-ble.jpg').write_bytes(Path(__file__).with_name('olejarka-ble.jpg').read_bytes())
