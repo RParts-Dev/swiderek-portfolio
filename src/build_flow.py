@@ -24,3 +24,8 @@ css,body=Path(__file__).with_name('flow.html').read_text().split('</style>')
 p=dist/slug.strip('/')/'index.html'
 p.parent.mkdir(exist_ok=True,parents=True)
 p.write_text(head.replace('</head>',css+'</style></head>')+body+'<footer'+base.split('<footer')[-1])
+
+# Restore the dedicated interactive project after the generic page build.
+oiler = dist/'projekty/olejarka/index.html'
+oiler.parent.mkdir(parents=True, exist_ok=True)
+oiler.write_bytes(Path(__file__).with_name('olejarka.html').read_bytes())
