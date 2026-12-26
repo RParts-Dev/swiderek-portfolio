@@ -29,3 +29,5 @@ p.write_text(head.replace('</head>',css+'</style></head>')+body+'<footer'+base.s
 oiler = dist/'projekty/olejarka/index.html'
 oiler.parent.mkdir(parents=True, exist_ok=True)
 oiler.write_bytes(Path(__file__).with_name('olejarka.html').read_bytes())
+
+(dist/'assets/olejarka-ble.svg').write_bytes(Path(__file__).with_name('olejarka-ble.svg').read_bytes())
