@@ -1,0 +1,32 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Zamówiłem zestaw łożysk, anulowałem zakup i sprawdziłem, co nadal widzi warsztat."><meta name="theme-color" content="#0b1016"><title>Dlaczego anulowane zamówienie trafiło na montaż? | swiderek.eu</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=bec7eb34b3f5"><script defer src="/assets/app.js"></script><link rel="stylesheet" href="/assets/workshop.css"></head><body><a class="skip" href="#main">Przejdź do treści</a><header class="header"><div class="wrap nav"><a class="brand" href="/">SWIDEREK<span>.EU</span><small>ENGINEERING &amp; DEVELOPMENT</small></a><button class="menu" aria-label="Menu nawigacji" aria-expanded="false" aria-controls="nav-links">Menu</button><nav class="links" id="nav-links" aria-label="Nawigacja"><a href="/" class="" >Start</a><a href="/projekty/" class="" >Projekty</a><a href="/dziennik/" class="active" aria-current=page>Dziennik rozwoju</a><a href="/o-mnie/" class="" >O mnie</a></nav></div></header><main id="main" class="ws wrap"><a class="eyebrow" href="/dziennik/">← DZIENNIK ROZWOJU</a> <span class="date"> / 29.12.2026</span><div class="wsintro"><div><h1>Dlaczego anulowane zamówienie trafiło na montaż?</h1><p>Po anulowaniu zakupu odświeżyłem ekran w warsztacie. Wciąż miałem przygotować jeden zestaw łożysk do przedniego koła. Gdybym patrzył tylko na sklep, uznałbym test za zakończony.</p>
+</div><img src="/assets/workshop-0.svg" alt="Łożysko kulkowe i uszczelniacz" width="640" height="380"></div>
+<section class="bench"><div class="eyebrow">01 / ODTWÓRZ TEST</div><h2>Co widzi warsztat?</h2>
+<div class="steps"><button aria-pressed="false">1. Zakup</button><button aria-pressed="true">2. Anulowanie</button><button aria-pressed="false">3. Po poprawce</button></div>
+<div aria-live="polite"><div class="route">
+<div>WooCommerce<strong> Anulowano</strong></div><div>Sello NX<strong>W trakcie realizacji</strong></div><div>Subiekt GT<strong>Rezerwacja 0 szt.</strong></div><div>Do przygotowania<strong>1 zestaw</strong></div>
+</div><p id="diag">Sklep przekazał anulowanie. Wewnętrzny status w Sello NX pozostał bez zmian i panel nadal pokazywał zestaw.</p></div>
+<small>Symulacja na podstawie testu. Pola pokazują stan tego samego zamówienia w czterech miejscach.</small></section>
+<article><h2>Dwa statusy jednego zakupu</h2>
+<p>Po przeniesieniu sklepu na docelową domenę porównałem ceny, stany i ustawienia wysyłki dla 709 produktów. Wszystko się zgadzało. Żeby sprawdzić, co stanie się po zakupie, wybrałem zestaw do montażu, odbiór osobisty i płatność przy odbiorze.</p>
+<p>Sello NX pobrało zamówienie. W Subiekcie GT powstało zamówienie od klienta (ZK), a zestaw pojawił się na liście do przygotowania przed południem. Dopiero po anulowaniu zauważyłem, że Sello przechowuje obok siebie status ze sklepu i własny etap obsługi. Każdy z nich odpowiada na inne pytanie.</p>
+<h2>Jedna pozycja mniej</h2>
+<p>Zmieniłem warunek w skryptach przygotowania i odzysku części. Jeśli do Sello dotarła informacja o anulowaniu w sklepie, pomijam zamówienie przy liczeniu zapotrzebowania. Nie muszę czekać, aż ktoś otworzy je w Sello i ręcznie przestawi status.</p>
+<p>Najpierw uruchomiłem obliczenia bez zapisu. Na liście zostały dwie pozycje z trzech. Po odświeżeniu panelu zobaczyłem dokładnie te same dwie. W obu przypadkach zniknął wyłącznie testowy zestaw. Skrypty nie zmieniają dokumentów magazynowych.</p>
+<h2>Co sprawdzę przy przelewie?</h2>
+<p>Ostatnia sztuka powinna poczekać na wpłatę klienta. Z rozpoczęciem montażu mogę się wstrzymać. Dlatego osobno sprawdzam rezerwację w magazynie i decyzję o rozpoczęciu pracy. Przy pobraniu klient płaci później, więc czekanie na przelew zatrzymałoby wysyłkę.</p>
+<p>W przygotowaniu jest przypomnienie o przelewie oraz możliwość zatrzymania automatycznego anulowania, gdy wpłatę trzeba jeszcze wyjaśnić. Chcę też sprawdzić, czy po anulowaniu ostatnia sztuka wraca do sprzedaży we wszystkich kanałach.</p>
+<a href="/dziennik/r-parts-trzy-kanaly/">Zobacz symulację sprzedaży ostatniej sztuki →</a></article>
+<script>
+const states=[
+['Przyjęto','W trakcie realizacji','Utworzono ZK','1 zestaw','Zamówienie z płatnością przy odbiorze trafia na listę montażu.'],
+['Anulowano','W trakcie realizacji','Rezerwacja 0 szt.','1 zestaw',document.querySelector('#diag').textContent],
+['Anulowano','W trakcie realizacji','Rezerwacja 0 szt.','0 zestawów','Panel uwzględnia anulowanie ze sklepu. Wewnętrzny status w Sello NX może pozostać bez zmian.']];
+const buttons=document.querySelectorAll('.steps button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+buttons.forEach(el=>el.setAttribute('aria-pressed',el===b));
+document.querySelectorAll('.route strong').forEach((el,k)=>el.textContent=states[i][k]);
+document.querySelector('#diag').textContent=states[i][4];
+document.querySelector('.route').dataset.step=i;});
+buttons[1].click()
+</script>
+<div class="wsnext"><a class="button" href="/dziennik/r-parts-naped/">Napęd w komplecie czy na części? →</a> <a class="button" href="/projekty/r-parts-develop/">R-PARTS Develop</a></div></main><footer class="footer"><div class="wrap"><a class="brand" href="/">SWIDEREK<span>.EU</span></a><p>© 2026 Artur Świderek · Engineering &amp; Development</p><p><a href="/o-mnie/">O autorze</a> · <a href="/dziennik/">Dziennik</a></p></div></footer></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Łańcuch, dwie zębatki i 784 porównania. Sprawdziłem, kiedy opłaca się składać zestaw samemu."><meta name="theme-color" content="#0b1016"><title>Napęd w komplecie czy na części? | swiderek.eu</title><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css?v=bec7eb34b3f5"><script defer src="/assets/app.js"></script><link rel="stylesheet" href="/assets/workshop.css"></head><body><a class="skip" href="#main">Przejdź do treści</a><header class="header"><div class="wrap nav"><a class="brand" href="/">SWIDEREK<span>.EU</span><small>ENGINEERING &amp; DEVELOPMENT</small></a><button class="menu" aria-label="Menu nawigacji" aria-expanded="false" aria-controls="nav-links">Menu</button><nav class="links" id="nav-links" aria-label="Nawigacja"><a href="/" class="" >Start</a><a href="/projekty/" class="" >Projekty</a><a href="/dziennik/" class="active" aria-current=page>Dziennik rozwoju</a><a href="/o-mnie/" class="" >O mnie</a></nav></div></header><main id="main" class="ws wrap"><a class="eyebrow" href="/dziennik/">← DZIENNIK ROZWOJU</a> <span class="date"> / 30.12.2026</span><div class="wsintro"><div><h1>Napęd w komplecie czy na części?</h1><p>Kupując napęd do Yamahy XT600Z Ténéré, mogę zamówić gotowy zestaw albo osobno wybrać łańcuch i obie zębatki. Dla sprawdzonego wariantu Ténéré wygrał zestaw. W większości pozostałych porównań było odwrotnie.</p>
+</div><img src="/assets/workshop-1.svg" alt="Trzy elementy napędu motocyklowego" width="640" height="380"></div>
+<section class="bench"><div class="eyebrow">01 / WYNIKI PORÓWNANIA</div><h2>Który wariant był tańszy?</h2>
+<div class="legend"><span>Osobno</span><span>Gotowy zestaw</span></div>
+<div class="bars">
+<div>JT + JT <small>540 pozycji</small><div class="meter" style="--pct:98.7%"></div><b>533 osobno</b><em>7 zestawów</em></div>
+<div>Sunstar + Sunstar <small>170 pozycji</small><div class="meter" style="--pct:38.235%"></div><b>65 osobno</b><em>105 zestawów</em></div>
+<div>Różne marki zębatek <small>74 pozycje</small><div class="meter" style="--pct:93.24%"></div><b>69 osobno</b><em>5 zestawów</em></div>
+</div><p>W 667 z 784 porównań mniej kosztowały trzy osobne części. W pozostałych 117 wygrał gotowy zestaw.</p></section>
+<article><h2>Najpierw sprawdziłem, co jest w pudełku</h2>
+<p>Sam model motocykla to za mało. Dla tej samej maszyny można dobrać różne serie łańcucha, liczbę ogniw i przełożenia. Z nazw zestawów wyodrębniłem oznaczenia części i odszukałem ich ceny netto w tym samym pliku dostawcy. W porównaniu zostawiłem pozycje z dodatnim stanem kompletu i wszystkich trzech składników.</p>
+<p>W próbie było 525 różnych kombinacji kodów. Ten sam napęd potrafi pasować do kilku motocykli, więc część kombinacji wystąpiła więcej niż raz. To wynik dla jednego cennika z 29 grudnia 2026 r. Przed zakupem sprawdzam jeszcze wykonanie łańcucha i rodzaj dołączonego ogniwa łączącego.</p></article>
+<section class="bench"><div class="eyebrow">02 / KALKULATOR</div><h2>Policz własny zestaw</h2><p>Wpisz cztery ceny netto w złotych. Na start wpisałem przykładowe kwoty.</p>
+<div class="costs">
+<label>Łańcuch<input type="number" step=".01" min="0.01" value="160" inputmode="decimal"></label>
+<label>Przednia zębatka<input type="number" step=".01" min="0.01" value="30" inputmode="decimal"></label>
+<label>Tylna zębatka<input type="number" step=".01" min="0.01" value="60" inputmode="decimal"></label>
+<label>Gotowy zestaw<input type="number" step=".01" min="0.01" value="240" inputmode="decimal"></label></div>
+<output aria-live="polite">Części razem 250 zł. Zestaw tańszy o 10 zł.</output>
+<small>Porównanie kosztu zakupu bez transportu i czasu kompletacji. Obliczenia odbywają się w przeglądarce.</small></section>
+<article><h2>Po co mi dwa źródła danych?</h2>
+<p>Plik XML dostawcy zawiera ponad 115 tysięcy pozycji, ale powstaje raz dziennie. Z kolei z panelu hurtowego pobieram mniejszy cennik co godzinę. Spośród 15 945 sprawdzonych kodów znalazłem w XML 15 314. Wszystkie dopasowane ceny i stany były zgodne w chwili porównania.</p>
+<p>Co z pozostałymi 631? Dostawca wyjaśnił, że część zestawów powstaje przez powiązanie produktów w jego systemie. XML nie przenosi tych powiązań. To wyjaśnia część różnic. Pozostałe wymagają sprawdzenia.</p>
+<h2>Co dalej w R-PARTS?</h2>
+<p>Planuję wykorzystać XML do rozbudowy katalogu, a częstszy odczyt do kontroli dostępności. Dla zweryfikowanych zestawów integrator ma porównać obie drogi zakupu. Jeśli zabraknie choć jednej zębatki, tańszy wariant składany z części odpada.</p>
+<p>Równolegle przygotowuję obsługę warsztatów i sklepów. Formularz ma połączyć założenie konta ze zgłoszeniem firmy. Po weryfikacji partner zobaczy swoje ceny po zalogowaniu. Osobno pracuję nad krótszym potwierdzeniem zamówienia z dokumentami w PDF.</p></article>
+<script>
+const fields=Array.from(document.querySelectorAll('.costs input'));
+const money=n=>(n/100).toLocaleString('pl-PL',{style:'currency',currency:'PLN'});
+function compareCosts(){
+const out=document.querySelector('output');
+if(fields.some(f=>!f.value||!f.validity.valid||f.valueAsNumber>1e8)){out.textContent='Wpisz cztery dodatnie ceny z dokładnością do grosza.';return}
+const [a,b,c,k]=fields.map(f=>Math.round(f.valueAsNumber*100)),sum=a+b+c;
+out.textContent='Części razem '+money(sum)+'. '+(sum===k?'Oba warianty kosztują tyle samo.':(sum>k?'Zestaw tańszy o ':'Części tańsze o ')+money(Math.abs(sum-k))+'.')}
+fields.forEach(f=>f.addEventListener('input',compareCosts));compareCosts()
+</script>
+<div class="wsnext"><a class="button" href="/dziennik/r-parts-anulowanie/">Dlaczego anulowane zamówienie trafiło na montaż? →</a> <a class="button" href="/projekty/r-parts-develop/">R-PARTS Develop</a></div></main><footer class="footer"><div class="wrap"><a class="brand" href="/">SWIDEREK<span>.EU</span></a><p>© 2026 Artur Świderek · Engineering &amp; Development</p><p><a href="/o-mnie/">O autorze</a> · <a href="/dziennik/">Dziennik</a></p></div></footer></body></html>

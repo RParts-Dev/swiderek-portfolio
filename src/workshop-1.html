@@ -1,0 +1,36 @@
+<p>Kupując napęd do Yamahy XT600Z Ténéré, mogę zamówić gotowy zestaw albo osobno wybrać łańcuch i obie zębatki. Dla sprawdzonego wariantu Ténéré wygrał zestaw. W większości pozostałych porównań było odwrotnie.</p>
+<!--figure-->
+<section class="bench"><div class="eyebrow">01 / WYNIKI PORÓWNANIA</div><h2>Który wariant był tańszy?</h2>
+<div class="legend"><span>Osobno</span><span>Gotowy zestaw</span></div>
+<div class="bars">
+<div>JT + JT <small>540 pozycji</small><div class="meter" style="--pct:98.7%"></div><b>533 osobno</b><em>7 zestawów</em></div>
+<div>Sunstar + Sunstar <small>170 pozycji</small><div class="meter" style="--pct:38.235%"></div><b>65 osobno</b><em>105 zestawów</em></div>
+<div>Różne marki zębatek <small>74 pozycje</small><div class="meter" style="--pct:93.24%"></div><b>69 osobno</b><em>5 zestawów</em></div>
+</div><p>W 667 z 784 porównań mniej kosztowały trzy osobne części. W pozostałych 117 wygrał gotowy zestaw.</p></section>
+<article><h2>Najpierw sprawdziłem, co jest w pudełku</h2>
+<p>Sam model motocykla to za mało. Dla tej samej maszyny można dobrać różne serie łańcucha, liczbę ogniw i przełożenia. Z nazw zestawów wyodrębniłem oznaczenia części i odszukałem ich ceny netto w tym samym pliku dostawcy. W porównaniu zostawiłem pozycje z dodatnim stanem kompletu i wszystkich trzech składników.</p>
+<p>W próbie było 525 różnych kombinacji kodów. Ten sam napęd potrafi pasować do kilku motocykli, więc część kombinacji wystąpiła więcej niż raz. To wynik dla jednego cennika z 29 grudnia 2026 r. Przed zakupem sprawdzam jeszcze wykonanie łańcucha i rodzaj dołączonego ogniwa łączącego.</p></article>
+<section class="bench"><div class="eyebrow">02 / KALKULATOR</div><h2>Policz własny zestaw</h2><p>Wpisz cztery ceny netto w złotych. Na start wpisałem przykładowe kwoty.</p>
+<div class="costs">
+<label>Łańcuch<input type="number" step=".01" min="0.01" value="160" inputmode="decimal"></label>
+<label>Przednia zębatka<input type="number" step=".01" min="0.01" value="30" inputmode="decimal"></label>
+<label>Tylna zębatka<input type="number" step=".01" min="0.01" value="60" inputmode="decimal"></label>
+<label>Gotowy zestaw<input type="number" step=".01" min="0.01" value="240" inputmode="decimal"></label></div>
+<output aria-live="polite">Części razem 250 zł. Zestaw tańszy o 10 zł.</output>
+<small>Porównanie kosztu zakupu bez transportu i czasu kompletacji. Obliczenia odbywają się w przeglądarce.</small></section>
+<article><h2>Po co mi dwa źródła danych?</h2>
+<p>Plik XML dostawcy zawiera ponad 115 tysięcy pozycji, ale powstaje raz dziennie. Z kolei z panelu hurtowego pobieram mniejszy cennik co godzinę. Spośród 15 945 sprawdzonych kodów znalazłem w XML 15 314. Wszystkie dopasowane ceny i stany były zgodne w chwili porównania.</p>
+<p>Co z pozostałymi 631? Dostawca wyjaśnił, że część zestawów powstaje przez powiązanie produktów w jego systemie. XML nie przenosi tych powiązań. To wyjaśnia część różnic. Pozostałe wymagają sprawdzenia.</p>
+<h2>Co dalej w R-PARTS?</h2>
+<p>Planuję wykorzystać XML do rozbudowy katalogu, a częstszy odczyt do kontroli dostępności. Dla zweryfikowanych zestawów integrator ma porównać obie drogi zakupu. Jeśli zabraknie choć jednej zębatki, tańszy wariant składany z części odpada.</p>
+<p>Równolegle przygotowuję obsługę warsztatów i sklepów. Formularz ma połączyć założenie konta ze zgłoszeniem firmy. Po weryfikacji partner zobaczy swoje ceny po zalogowaniu. Osobno pracuję nad krótszym potwierdzeniem zamówienia z dokumentami w PDF.</p></article>
+<script>
+const fields=Array.from(document.querySelectorAll('.costs input'));
+const money=n=>(n/100).toLocaleString('pl-PL',{style:'currency',currency:'PLN'});
+function compareCosts(){
+const out=document.querySelector('output');
+if(fields.some(f=>!f.value||!f.validity.valid||f.valueAsNumber>1e8)){out.textContent='Wpisz cztery dodatnie ceny z dokładnością do grosza.';return}
+const [a,b,c,k]=fields.map(f=>Math.round(f.valueAsNumber*100)),sum=a+b+c;
+out.textContent='Części razem '+money(sum)+'. '+(sum===k?'Oba warianty kosztują tyle samo.':(sum>k?'Zestaw tańszy o ':'Części tańsze o ')+money(Math.abs(sum-k))+'.')}
+fields.forEach(f=>f.addEventListener('input',compareCosts));compareCosts()
+</script>
