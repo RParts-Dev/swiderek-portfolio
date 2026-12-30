@@ -32,3 +32,6 @@ oiler.write_bytes(Path(__file__).with_name('olejarka.html').read_bytes())
 
 (dist/'assets/olejarka-ble.svg').write_bytes(Path(__file__).with_name('olejarka-ble.svg').read_bytes())
 (dist/'assets/olejarka-ble.jpg').write_bytes(Path(__file__).with_name('olejarka-ble.jpg').read_bytes())
+
+for name in ('olejarka-tryby.svg', 'olejarka-tryby.jpg'):
+    (dist/'assets'/name).write_bytes(Path(__file__).with_name(name).read_bytes())
